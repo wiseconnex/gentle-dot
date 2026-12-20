@@ -14,6 +14,7 @@ local toggle = "/usr/bin/wise-dots --toggle"
 hl.window_rule({
   match = { title = "^(wise dots)$" },
   tag = "-default-opacity", -- Omarchy's default window opacity; harmless elsewhere
+  ["hyprbars:no_bar"] = true, -- Omarchy's hyprbars titlebar is for framed windows; the Dot is chromeless
   float = true,
   pin = true,
   size = { 72, 72 },
@@ -30,6 +31,7 @@ hl.window_rule({
 hl.window_rule({
   match = { title = "^(wise dots Panel)$" },
   tag = "-default-opacity",
+  ["hyprbars:no_bar"] = true, -- no compositor titlebar: the panel draws its own header
   float = true,
   pin = true,
   size = { 420, 640 },
