@@ -1,15 +1,15 @@
-# Deploy Gentle Dot on a VPS
+# Deploy wise dots on a VPS
 
-This guide puts the same daemon you run locally on a server, so you can open Gentle Dot from any browser. It targets a HostGator VPS with cPanel/WHM, and also covers a plain VPS.
+This guide puts the same daemon you run locally on a server, so you can open wise dots from any browser. It targets a HostGator VPS with cPanel/WHM, and also covers a plain VPS.
 
 > Status: deployed on a HostGator VPS (cPanel/WHM, Apache with `mod_proxy_wstunnel`) in October 2026, with the steps below. The local setup is still the primary path.
 
 ## Before you start: what you are exposing
 
-Gentle Dot can read and write files and run commands. On a server, whoever reaches it controls that container. Keep these rules:
+wise dots can read and write files and run commands. On a server, whoever reaches it controls that container. Keep these rules:
 
 - **HTTPS only.** Never expose port 4317 directly; the container binds the VPS loopback (`127.0.0.1`) on purpose.
-- **Two locks.** Use the web server password (Basic Auth) *and* the Gentle Dot access key.
+- **Two locks.** Use the web server password (Basic Auth) *and* the wise dots access key.
 - **Isolated machine.** The agent works inside its container volume. Never mount your personal folders, SSH keys, or another project's data.
 - **Your model key is a secret.** Keep it only in the server's `.env` file with `chmod 600`, and never commit it.
 - **A PIN for what matters.** In the browser, connecting or changing a connector and allowing an action that sends something need a PIN you set the first time. The assistant never sees it.
@@ -17,7 +17,7 @@ Gentle Dot can read and write files and run commands. On a server, whoever reach
 ## What runs
 
 ```
-browser ──HTTPS──▶ Apache (cPanel) or Caddy ──▶ 127.0.0.1:4317 ──▶ container: gentle-dot daemon
+browser ──HTTPS──▶ Apache (cPanel) or Caddy ──▶ 127.0.0.1:4317 ──▶ container: wise-dots daemon
                                                                      ├─ gentle-shell (agent)
                                                                      └─ engram serve (memory)
 ```
@@ -63,9 +63,9 @@ dig +short dot.example.com
 ### 2. Get the code on the server
 
 ```bash
-sudo mkdir -p /opt/gentle-dot && sudo chown "$USER" /opt/gentle-dot
-git clone <your-repository-url> /opt/gentle-dot
-cd /opt/gentle-dot
+sudo mkdir -p /opt/wise-dots && sudo chown "$USER" /opt/wise-dots
+git clone <your-repository-url> /opt/wise-dots
+cd /opt/wise-dots
 ```
 
 ### 3. Create `.env`
@@ -83,7 +83,7 @@ chmod 600 .env
 
 `GENTLE_DOT_SECRETS_KEY` encrypts the connectors' secrets. Keep a copy of `.env` somewhere safe outside the server: a backup of the volume without this key cannot open them, and losing it means signing in to every connector again.
 
-Fill in one model key, or leave both empty and sign in from the browser once Gentle Dot is open (step 6): open **Accounts**, or type `/login` in the chat, and choose a subscription or an API key. The sign-in is kept in the volume.
+Fill in one model key, or leave both empty and sign in from the browser once wise dots is open (step 6): open **Accounts**, or type `/login` in the chat, and choose a subscription or an API key. The sign-in is kept in the volume.
 
 For the Caddy option, also add `DOT_USER` and `DOT_PASSWORD_HASH`. Generate the hash with `docker run --rm caddy:2 caddy hash-password --plaintext 'your-password'`, and write every `$` as `$$`.
 
@@ -92,10 +92,10 @@ For the Caddy option, also add `DOT_USER` and `DOT_PASSWORD_HASH`. Generate the 
 ```bash
 docker compose up -d --build
 curl -s http://127.0.0.1:4317/health     # {"ok":true,"agentState":"idle"}
-docker compose exec gentle-dot cat /home/dot/.gentle-dot/token
+docker compose exec wise-dots cat /home/dot/.gentle-dot/token
 ```
 
-The last command prints the access key; you will open it with your domain in step 6. The logs never show it: `docker compose logs gentle-dot` only says where the key file is.
+The last command prints the access key; you will open it with your domain in step 6. The logs never show it: `docker compose logs wise-dots` only says where the key file is.
 
 ### 5a. HostGator VPS (cPanel/WHM): Apache in front
 
@@ -104,10 +104,10 @@ cPanel's Apache already owns ports 80 and 443, so Apache proxies to the containe
 1. Issue the certificate for the subdomain with AutoSSL in WHM, or with the server's usual Certbot method.
 2. Create the password file:
    ```bash
-   sudo htpasswd -c /etc/apache2/gentle-dot.htpasswd me
+   sudo htpasswd -c /etc/apache2/wise-dots.htpasswd me
    ```
-3. Copy `docker/apache-gentle-dot.conf` into the HTTPS include folder for the subdomain, for example `/etc/apache2/conf.d/userdata/ssl/2_4/<cpanel-user>/dot.example.com/gentle-dot.conf`. Change the port if you changed `DOT_PORT`. If the subdomain belongs to no cPanel account, put the same lines inside your own `<VirtualHost <server-ip>:443>` block (with `ServerName`, `SSLEngine on` and the certificate paths) in `/etc/apache2/conf.d/includes/post_virtualhost_global.conf`, and add a `:80` block that redirects to HTTPS. Back the file up first and run `apachectl configtest` before reloading.
-   Keep the `ErrorDocument 401` line: cPanel maps 401 to a local page that Apache would send to Gentle Dot, which answers it with 200, so the browser never asks for the password.
+3. Copy `docker/apache-wise-dots.conf` into the HTTPS include folder for the subdomain, for example `/etc/apache2/conf.d/userdata/ssl/2_4/<cpanel-user>/dot.example.com/wise-dots.conf`. Change the port if you changed `DOT_PORT`. If the subdomain belongs to no cPanel account, put the same lines inside your own `<VirtualHost <server-ip>:443>` block (with `ServerName`, `SSLEngine on` and the certificate paths) in `/etc/apache2/conf.d/includes/post_virtualhost_global.conf`, and add a `:80` block that redirects to HTTPS. Back the file up first and run `apachectl configtest` before reloading.
+   Keep the `ErrorDocument 401` line: cPanel maps 401 to a local page that Apache would send to wise dots, which answers it with 200, so the browser never asks for the password.
 4. Rebuild and restart Apache:
    ```bash
    sudo /scripts/rebuildhttpdconf && sudo /scripts/restartsrv_httpd
@@ -132,9 +132,9 @@ The first time you connect a connector or change what it may do, the page asks y
 ## Update, back up, roll back
 
 ```bash
-cd /opt/gentle-dot
+cd /opt/wise-dots
 git pull --ff-only && docker compose up -d --build                        # update
-docker run --rm -v gentle-dot_dot-home:/data -v "$PWD":/backup busybox \
+docker run --rm -v wise-dots_dot-home:/data -v "$PWD":/backup busybox \
   tar czf /backup/dot-home-$(date +%F).tgz -C /data .                     # back up the volume
 git checkout <previous-commit> && docker compose up -d --build            # roll back
 ```
@@ -145,22 +145,22 @@ Never run `docker compose down -v`: `-v` deletes the volume with your conversati
 
 | Symptom | Cause and fix |
 |---|---|
-| The page says the link is not valid | Wrong or old access key. Read it with `docker compose exec gentle-dot cat /home/dot/.gentle-dot/token`. |
+| The page says the link is not valid | Wrong or old access key. Read it with `docker compose exec wise-dots cat /home/dot/.gentle-dot/token`. |
 | The browser never asks for the password, and the page loads but never connects | The `ErrorDocument 401` line is missing from the Apache include (step 5a). Check that `curl -I https://dot.example.com/` without a password returns `401`. |
 | The page loads but never connects | The proxy does not forward WebSockets (enable `mod_proxy_wstunnel`), or `DOT_DOMAIN` does not match the address you opened, so the Origin check refuses it. |
-| You want no usage metrics | The companion packages send anonymous usage metrics by default. Opt out with `docker compose exec gentle-dot gentle-ai telemetry disable`. |
-| "The assistant is restarting" stays on | The agent cannot start; check `docker compose logs gentle-dot` for the reason. |
+| You want no usage metrics | The companion packages send anonymous usage metrics by default. Opt out with `docker compose exec wise-dots gentle-ai telemetry disable`. |
+| "The assistant is restarting" stays on | The agent cannot start; check `docker compose logs wise-dots` for the reason. |
 | "Connect an AI account first" | No account is connected. Open **Accounts** (or type `/login`) and sign in, or add a model key to `.env` and run `docker compose up -d`. |
 | "Connectors that need a secret are off on this server" | `GENTLE_DOT_SECRETS_KEY` is missing or not 32 bytes. Add it to `.env` (step 3) and run `docker compose up -d`. |
-| "The stored connector secrets cannot be opened" | The key changed. Put the old one back in `.env`, or remove the secrets and sign in to the connectors again: `docker compose exec gentle-dot rm /home/dot/.gentle-dot/secrets.enc.json`. |
-| You forgot the PIN | Remove it on the server, then set a new one in the browser: `docker compose exec gentle-dot rm /home/dot/.gentle-dot/web-pin.json`. |
+| "The stored connector secrets cannot be opened" | The key changed. Put the old one back in `.env`, or remove the secrets and sign in to the connectors again: `docker compose exec wise-dots rm /home/dot/.gentle-dot/secrets.enc.json`. |
+| You forgot the PIN | Remove it on the server, then set a new one in the browser: `docker compose exec wise-dots rm /home/dot/.gentle-dot/web-pin.json`. |
 | "Server mode … needs the daemon to run as root" | The container was started as another user (`user:` in compose, `docker run -u`). Remove that; the daemon starts the agent as `dot` itself. |
 
 ## Video outline (about 2 minutes)
 
-1. "Gentle Dot runs on my Mac. Now let's put it on a HostGator VPS so I can use it from anywhere."
+1. "wise dots runs on my Mac. Now let's put it on a HostGator VPS so I can use it from anywhere."
 2. Create the `dot` subdomain in DNS (step 1).
-3. `git clone` into `/opt/gentle-dot`, then create `.env` with the domain and the model key (steps 2–3).
+3. `git clone` into `/opt/wise-dots`, then create `.env` with the domain and the model key (steps 2–3).
 4. `docker compose up -d --build`, `curl` the health check, and read the access key from the container (step 4).
 5. In WHM: run AutoSSL, add the password file, and drop in the Apache include (step 5a).
 6. Open `https://dot.<domain>/#token=…` on a phone, and sign in from **Accounts** if there is no model key: same assistant, same memory.

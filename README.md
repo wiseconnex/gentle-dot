@@ -3,9 +3,9 @@
 
 <div align="center">
 
-<img width="100%" alt="Gentle Dot banner: the neon rose glowing inside a black circle, the Gentle Dot wordmark, and the tagline Your assistant, always one key away" src="docs/assets/brand/gentle-dot-banner.png" />
+<img width="100%" alt="wise dots banner: the gold mark on a warm dark circle, the wise dots wordmark, and the tagline Your assistant, always one key away" src="docs/assets/brand/wise-dots-banner.svg" />
 
-<h1>Gentle Dot</h1>
+<h1>wise dots</h1>
 
 <p><strong>A personal assistant that lives on your desktop, remembers what matters, and can use your Mac for you.</strong></p>
 
@@ -14,23 +14,23 @@ https://github.com/user-attachments/assets/0c0f4d2d-7e0e-4c35-961a-8816d95a390c
 
 
 <p>
-<img src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20Web-D7A0B8?style=for-the-badge&labelColor=1A1218" alt="Platform">
-<img src="https://img.shields.io/badge/status-early%20preview-F095C8?style=for-the-badge&labelColor=1A1218" alt="Status: early preview">
-<a href="LICENSE"><img src="https://img.shields.io/badge/MIT-D7A0B8?style=for-the-badge&labelColor=1A1218" alt="License: MIT"></a>
+<img src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20Web-E2C187?style=for-the-badge&labelColor=14110C" alt="Platform">
+<img src="https://img.shields.io/badge/status-early%20preview-E2C187?style=for-the-badge&labelColor=14110C" alt="Status: early preview">
+<a href="LICENSE"><img src="https://img.shields.io/badge/MIT-E2C187?style=for-the-badge&labelColor=14110C" alt="License: MIT"></a>
 </p>
 
 <p>
-<a href="https://gentlemanprogramming.com/"><strong>Website</strong></a> &bull;
 <a href="docs/install.md"><strong>Install</strong></a> &bull;
 <a href="docs/design.md"><strong>Design</strong></a> &bull;
-<a href="https://github.com/Gentleman-Programming/gentle-ai"><strong>Gentle-AI</strong></a>
+<a href="https://github.com/wiseconnex/gentle-dot"><strong>Fork</strong></a> &bull;
+<a href="https://github.com/Gentleman-Programming/gentle-dot"><strong>Upstream</strong></a>
 </p>
 
 <br/>
 
 <p>
 Assistants live in a browser tab you have to go find, forget you between chats, and stop at the edge of the page.
-<strong>Gentle Dot is one key away, keeps one continuous conversation with a real memory, and can talk, read your files, and operate your apps.</strong>
+<strong>wise dots is one key away, keeps one continuous conversation with a real memory, and can talk, read your files, and operate your apps.</strong>
 </p>
 
 </div>
@@ -38,11 +38,11 @@ Assistants live in a browser tab you have to go find, forget you between chats, 
 <br/>
 
 > [!WARNING]
-> **Early preview.** Gentle Dot can see your screen and control your Mac when you allow it, and it runs an AI agent with a shell. Its safety checks are real, but some still live within the agent's reach (see [Security status](#security-status)). Use it on a machine and accounts you are comfortable letting an assistant act on.
+> **Early preview.** wise dots can see your screen and control your Mac when you allow it, and it runs an AI agent with a shell. Its safety checks are real, but some still live within the agent's reach (see [Security status](#security-status)). Use it on a machine and accounts you are comfortable letting an assistant act on.
 
 <br/>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="docs/assets/brand/mark.svg" width="28" alt="" /></div>
 
 ## Features
 
@@ -50,19 +50,19 @@ Assistants live in a browser tab you have to go find, forget you between chats, 
 
 ### Always one key away
 
-A glowing rose sits on your desktop. Click it, press your shortcut (**`⌥ Space`** on macOS and Linux, **`Ctrl+Alt+Space`** on Windows, unless you pick another), or use the menu bar, and the chat opens over whatever you are doing. Hide the rose if you prefer, or open the chat full screen with **`⌘⇧F`**. The same chat runs in the browser, on your machine or on your own server.
+A gold mark sits on your desktop. Click it, press your shortcut (**`⌥ Space`** on macOS and Linux, **`Ctrl+Alt+Space`** on Windows, unless you pick another), or use the menu bar, and the chat opens over whatever you are doing. Hide the mark if you prefer, or open the chat full screen with **`⌘⇧F`**. The same chat runs in the browser, on your machine or on your own server.
 
 ---
 
 ### One conversation, with memory
 
-There is one continuous chat, not a list of threads to manage. When it grows too large, Gentle Dot quietly carries on in a fresh session seeded with a summary, so it stays fast and affordable. It remembers through your global **Engram™** memory: it saves to its own project, `gentle-dot`, and recalls from everything you keep there.
+There is one continuous chat, not a list of threads to manage. When it grows too large, wise dots quietly carries on in a fresh session seeded with a summary, so it stays fast and affordable. It remembers through your global **Engram™** memory: it saves to its own project, `gentle-dot`, and recalls from everything you keep there.
 
 ---
 
 ### Uses your Mac (macOS)
 
-With your permission, Gentle Dot sees the screen and operates your apps: clicks, typing, shortcuts, and opening apps, batched into quick sequences. A pink glow shows where it acts. Every control session needs your approval in a native dialog, risky actions (send, pay, delete, submit) ask first, password managers and System Settings are off limits, and **`⌥⇧Esc`** stops everything instantly. Yolo mode skips the per-action questions for up to an hour, and only you can turn it on.
+With your permission, wise dots sees the screen and operates your apps: clicks, typing, shortcuts, and opening apps, batched into quick sequences. A gold glow shows where it acts. Every control session needs your approval in a native dialog, risky actions (send, pay, delete, submit) ask first, password managers and System Settings are off limits, and **`⌥⇧Esc`** stops everything instantly. Yolo mode skips the per-action questions for up to an hour, and only you can turn it on.
 
 ---
 
@@ -98,11 +98,11 @@ Attach files with the paperclip, drag and drop, or paste. Images go straight to 
 | **Stable signing** | A self-signed identity keeps macOS permissions across updates |
 | **Isolated engine** | The assistant runs its own engine and home folder; it never touches your own agent setup |
 | **Web and server** | The same interface in the browser, and a Docker setup for your own VPS behind HTTPS, where the assistant runs as its own user, connector secrets are encrypted, and connector changes need your PIN |
-| **White label** | Built on [Gentle Shell](https://github.com/Gentleman-Programming/gentle-pi), presented as Gentle Dot |
+| **White label** | Built on [Gentle Shell](https://github.com/Gentleman-Programming/gentle-pi), presented as wise dots |
 
 <div align="right"><a href="#top">Back to top</a></div>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="docs/assets/brand/mark.svg" width="28" alt="" /></div>
 
 ## Get started
 
@@ -129,37 +129,37 @@ Prefer to run it from the source?
 
 ```sh
 pnpm dev   # builds the UI and starts the daemon on http://127.0.0.1:4317
-PATH=/opt/homebrew/opt/rustup/bin:$PATH pnpm --filter @gentle-dot/desktop dev   # the macOS app
+PATH=/opt/homebrew/opt/rustup/bin:$PATH pnpm --filter @wise-dots/desktop dev   # the macOS app
 ```
 
 On a terminal, the daemon prints a URL that already carries its access key. Linux users can also build from source with `scripts/linux/setup-debian.sh` or `scripts/linux/setup-arch.sh`.
 
 <div align="right"><a href="#top">Back to top</a></div>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="docs/assets/brand/mark.svg" width="28" alt="" /></div>
 
 ## How it works
 
-A small Node daemon starts the agent engine (Gentle Shell, `gentle-shell --mode rpc`) as a child process, gives it the Gentle Dot identity, restarts it if it crashes, and translates its events into a WebSocket protocol for the desktop app and the browser. The desktop app is Tauri 2: it draws the rose and the panel, owns the global shortcuts, and hosts a native helper for computer control and speech, so the session grant, the panic stop, the blocklist, and the risky-action dialogs live outside the agent.
+A small Node daemon starts the agent engine (Gentle Shell, `gentle-shell --mode rpc`) as a child process, gives it the wise dots identity, restarts it if it crashes, and translates its events into a WebSocket protocol for the desktop app and the browser. The desktop app is Tauri 2: it draws the mark and the panel, owns the global shortcuts, and hosts a native helper for computer control and speech, so the session grant, the panic stop, the blocklist, and the risky-action dialogs live outside the agent.
 
 - **Your data:** `~/.gentle-dot` (mode 0700): sessions, settings, the access key (`token`), and the engine's own home and workspace. Point the assistant at a folder of yours with `GENTLE_DOT_WORKSPACE` or `"workspace"` in `~/.gentle-dot/config.json`.
 - **Memory:** your global Engram (`~/.engram`, port 7437), project `gentle-dot`; `GENTLE_DOT_ENGRAM=private` gives the assistant a memory of its own.
-- **Connectors:** the daemon alone writes `~/.gentle-dot/connectors.json` and the engine's `mcp.json`, and puts them back if anything else changes them. `connectors.json` is signed with a key kept in the Keychain; if it was changed while Gentle Dot was closed, it is set aside and you are told.
-- **Screenshots:** each model call carries only the latest one; earlier ones become one-line log entries, which keeps long control sessions fast. On Windows, computer control needs Windows 10 version 2004 (build 19041) or newer to exclude Gentle Dot's windows from screenshots.
+- **Connectors:** the daemon alone writes `~/.gentle-dot/connectors.json` and the engine's `mcp.json`, and puts them back if anything else changes them. `connectors.json` is signed with a key kept in the Keychain; if it was changed while wise dots was closed, it is set aside and you are told.
+- **Screenshots:** each model call carries only the latest one; earlier ones become one-line log entries, which keeps long control sessions fast. On Windows, computer control needs Windows 10 version 2004 (build 19041) or newer to exclude wise dots' windows from screenshots.
 
 <div align="right"><a href="#top">Back to top</a></div>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="docs/assets/brand/mark.svg" width="28" alt="" /></div>
 
 ## Security status
 
-What already holds: computer control's grant, panic stop, blocklist, rate limit, and risky-action confirmations are enforced by the desktop app, not the agent, and the agent's processes do not inherit the app's macOS permissions. Connectors are reached only through the assistant's own proxy, which hides what their mode does not allow, and that holds for its subagents too: they are back on, reach connectors through the same proxy and approvals, and run with the same file checks as the assistant (set `GENTLE_DOT_SUBAGENTS=off` to turn them off). Approving a connector's action and changing a connector (its mode, connecting, removing, importing) happen only in the desktop app that started the assistant, in native dialogs, over a private channel the agent cannot open; in the browser those controls are read-only. Credentials are typed in the app, never in the chat. On macOS, connector tokens, client secrets, and sign-ins live in the Keychain, in items the signed app creates, and reach the assistant only in memory over that private channel; they are never written to a file, and tokens from older versions move there once. Without the app, connectors that need a token stop working instead of falling back to a file. The connector settings file is signed with a key kept in the Keychain: if anything changes it while Gentle Dot is closed, the app sets it aside at the next start, starts with no connectors, and tells you.
+What already holds: computer control's grant, panic stop, blocklist, rate limit, and risky-action confirmations are enforced by the desktop app, not the agent, and the agent's processes do not inherit the app's macOS permissions. Connectors are reached only through the assistant's own proxy, which hides what their mode does not allow, and that holds for its subagents too: they are back on, reach connectors through the same proxy and approvals, and run with the same file checks as the assistant (set `GENTLE_DOT_SUBAGENTS=off` to turn them off). Approving a connector's action and changing a connector (its mode, connecting, removing, importing) happen only in the desktop app that started the assistant, in native dialogs, over a private channel the agent cannot open; in the browser those controls are read-only. Credentials are typed in the app, never in the chat. On macOS, connector tokens, client secrets, and sign-ins live in the Keychain, in items the signed app creates, and reach the assistant only in memory over that private channel; they are never written to a file, and tokens from older versions move there once. Without the app, connectors that need a token stop working instead of falling back to a file. The connector settings file is signed with a key kept in the Keychain: if anything changes it while wise dots is closed, the app sets it aside at the next start, starts with no connectors, and tells you.
 
-What does not yet: the agent has a shell, and its shell commands (and its subagents') are checked on a best-effort basis only. Started without the app (from a terminal, or in the browser-only setup), the assistant cannot check that signature and loads the settings as they are, with token-based connectors locked. The app cannot yet tell its own Keychain items from ones another program of yours planted. On Linux, connector secrets live in your desktop keyring (Secret Service); while it is unlocked, any program running as you, the assistant's shell included, can read them. On Windows, each connector secret is its own DPAPI-protected file (hashed name) under `%LOCALAPPDATA%\dev.gentleman.gentle-dot.connectors\`, and any program running as you, the assistant's shell included, can read them. See [docs/install.md](docs/install.md).
+What does not yet: the agent has a shell, and its shell commands (and its subagents') are checked on a best-effort basis only. Started without the app (from a terminal, or in the browser-only setup), the assistant cannot check that signature and loads the settings as they are, with token-based connectors locked. The app cannot yet tell its own Keychain items from ones another program of yours planted. On Linux, connector secrets live in your desktop keyring (Secret Service); while it is unlocked, any program running as you, the assistant's shell included, can read them. On Windows, each connector secret is its own DPAPI-protected file (hashed name) under `%LOCALAPPDATA%\com.wiseconnex.wisedots.connectors\`, and any program running as you, the assistant's shell included, can read them. See [docs/install.md](docs/install.md).
 
 <div align="right"><a href="#top">Back to top</a></div>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="docs/assets/brand/mark.svg" width="28" alt="" /></div>
 
 ## Documentation
 
@@ -181,33 +181,25 @@ pnpm e2e                                   # Playwright against the daemon
 
 <div align="right"><a href="#top">Back to top</a></div>
 
-<div align="center"><img src="docs/assets/brand/rose.png" width="28" alt="" /></div>
+<div align="center"><img src="docs/assets/brand/mark.svg" width="28" alt="" /></div>
 
-## About the author
+## About this fork
 
-Built by [Alan Buscaglia](https://github.com/Gentleman-Programming) (Gentleman Programming), on top of [Gentle-AI](https://github.com/Gentleman-Programming/gentle-ai) and its own workflow.
-
-<div align="center">
-
-<a href="https://gentlemanprogramming.com/"><img src="https://img.shields.io/badge/Website-F095C8?style=for-the-badge&labelColor=1A1218&logo=googlechrome&logoColor=F095C8" alt="Website"></a>
-<a href="https://www.youtube.com/@GentlemanProgramming"><img src="https://img.shields.io/badge/YouTube-F095C8?style=for-the-badge&labelColor=1A1218&logo=youtube&logoColor=F095C8" alt="YouTube"></a>
-<a href="https://github.com/Gentleman-Programming"><img src="https://img.shields.io/badge/GitHub-D7A0B8?style=for-the-badge&labelColor=1A1218&logo=github&logoColor=D7A0B8" alt="GitHub"></a>
-
-</div>
+**wise dots** is a fork-local rebrand of [gentle-dot](https://github.com/Gentleman-Programming/gentle-dot) by Gentleman Programming, maintained at [wiseconnex/gentle-dot](https://github.com/wiseconnex/gentle-dot) (branch `local/integration`). It runs the Gentle Shell engine under the wise dots name and brand: gold 4-petal mark, warm dark palette, `com.wiseconnex.wisedots` identifiers, and `@wise-dots/*` packages. Update from upstream with `~/.local/bin/gentle-fork-update` (fetch upstream → merge into `local/integration` → push origin); it aborts cleanly on a dirty worktree or conflict. Compatibility keeps `GENTLE_DOT_*` variables, `~/.gentle-dot`, port 4317, and the Engram project `gentle-dot` — see [docs/gentle-shell-compatibility.md](docs/gentle-shell-compatibility.md). The rename of the bundle identifier and of the connector secure-store service (`dev.gentleman.gentle-dot.connectors` → `com.wiseconnex.wisedots.connectors`) is intentionally breaking and ships without migration, this being the fork's first release: credentials saved by a pre-rebrand gentle-dot install are not read and must be re-entered; the old keychain/DPAPI items stay under the old service.
 
 ---
 
 <div align="center">
 
-<img src="docs/assets/brand/rose.png" width="56" alt="" />
+<img src="docs/assets/brand/mark.svg" width="56" alt="" />
 
 <br/>
 
-<h3>Gentle Dot is crafted with Gentle-AI</h3>
+<h3>wise dots</h3>
 
 <br/><br/>
 
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-F095C8?style=for-the-badge&labelColor=1A1218" alt="License: MIT"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-E2C187?style=for-the-badge&labelColor=14110C" alt="License: MIT"></a>
 
 </div>
 

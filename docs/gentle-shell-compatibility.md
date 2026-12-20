@@ -1,6 +1,6 @@
 # Gentle Shell profile compatibility
 
-Gentle Dot preserves Gentle Shell 5.2 profile workflow metadata when managing model profiles. This is format compatibility, not a new UI control or permission to enable a delegation mode.
+wise dots preserves Gentle Shell 5.2 profile workflow metadata when managing model profiles. This is format compatibility, not a new UI control or permission to enable a delegation mode.
 
 ## Stored profiles
 
