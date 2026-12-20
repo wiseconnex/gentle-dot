@@ -32,7 +32,7 @@ The tray icon, the floating mark, the panel, and the toggle shortcut should work
 | C. Omarchy (x86_64) | `wise-dots-<version>-1-x86_64.pkg.tar.zst` | `scripts/linux/setup-arch.sh` |
 | The app command | `wise-dots`, that is `/usr/bin/wise-dots` | `~/.local/bin/wise-dots` |
 
-The package needs nothing else installed: it carries its own Node.js, assistant engine, and Engram (in `/usr/lib/wise-dots/runtime`). In the steps below, **the app command** means `/usr/bin/wise-dots` if you installed the package and `~/.local/bin/wise-dots` if you built from source. To remove the package later, run `sudo apt remove wise-dots` or `sudo pacman -R wise-dots`; your assistant data in `~/.gentle-dot` stays.
+The package needs nothing else installed: it carries its own Node.js, assistant engine, and Engram (in `/usr/lib/wise dots/runtime`). In the steps below, **the app command** means `/usr/bin/wise-dots` if you installed the package and `~/.local/bin/wise-dots` if you built from source. To remove the package later, run `sudo apt remove wise-dots` or `sudo pacman -R wise-dots`; your assistant data in `~/.gentle-dot` stays.
 
 ## What the setup script does (from source only)
 

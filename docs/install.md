@@ -144,7 +144,7 @@ wise dots ships as a self-contained package: it carries its own Node.js, assista
 
 Keep the `./` with `apt`. The package manager adds WebKitGTK and tray support. Then open **wise dots** from your app menu, or run `wise-dots`.
 
-- The app is `/usr/bin/wise-dots`; its bundled runtime is in `/usr/lib/wise-dots/runtime`. Your data lives in `~/.gentle-dot`.
+- The app is `/usr/bin/wise-dots`; its bundled runtime is in `/usr/lib/wise dots/runtime`. Your data lives in `~/.gentle-dot`.
 - First launch needs the network once: the engine installs its companion packages (about 20 seconds).
 - Computer control is macOS only.
 - Connector secrets (tokens and sign-ins) are kept in your desktop keyring through the Secret Service (GNOME Keyring or KWallet), encrypted on disk, never in `~/.gentle-dot`. In Passwords and Keys (Seahorse) they show as "wise dots connector: …" in the login keyring. Connector approvals and connector changes go through the app's own dialogs, which the assistant cannot answer.

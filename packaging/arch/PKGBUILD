@@ -2,7 +2,7 @@
 # `node scripts/package/package-linux.mjs --arch amd64` builds the .deb, fills in pkgver and the
 # checksum, and runs makepkg in an archlinux container. By hand: put wise-dots_<pkgver>_amd64.deb
 # next to this file, then run `updpkgsums && makepkg -si`.
-# The app carries its own Node.js, engine, and Engram under /usr/lib/wise-dots/runtime.
+# The app carries its own Node.js, engine, and Engram under /usr/lib/wise dots/runtime.
 pkgname=wise-dots
 pkgver=0.1.0
 pkgrel=1
