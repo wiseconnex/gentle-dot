@@ -1,6 +1,6 @@
-import type { ClientMessage, ServerMessage, ServerPayload } from "@gentle-dot/protocol";
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ClientMessage, ServerMessage, ServerPayload } from "@wise-dots/protocol";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ChatSurface } from "../src/components/ChatSurface.tsx";
 import { type DotState, initialState, reduce } from "../src/store.ts";
@@ -39,8 +39,8 @@ describe("one continuous chat", () => {
 		);
 		expect(screen.queryByRole("button", { name: "New conversation" })).not.toBeInTheDocument();
 		expect(screen.queryByRole("button", { name: "Conversations" })).not.toBeInTheDocument();
-		expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Gentle Dot");
-		expect(container.querySelector(".chat-header .rose-glyph")).not.toBeNull();
+		expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("wise dots");
+		expect(container.querySelector(".chat-header .mark-glyph")).not.toBeNull();
 		for (const name of ["Accounts", "Profiles", "Hide"]) {
 			expect(screen.getByRole("button", { name })).toBeInTheDocument();
 		}

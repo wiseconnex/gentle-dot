@@ -1,6 +1,6 @@
-import type { ServerMessage, ServerPayload } from "@gentle-dot/protocol";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ServerMessage, ServerPayload } from "@wise-dots/protocol";
 import { describe, expect, it, vi } from "vitest";
 import { ChatSurface } from "../src/components/ChatSurface.tsx";
 import { type DotState, initialState, reduce } from "../src/store.ts";

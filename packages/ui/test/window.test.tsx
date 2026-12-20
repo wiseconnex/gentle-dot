@@ -5,7 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { type DotState, initialState } from "../src/store.ts";
 
-/** Hide the rose and full-screen chat (S26), through the panel and its mocked Tauri commands. */
+/** Hide the mark and full-screen chat (S26), through the panel and its mocked Tauri commands. */
 const h = vi.hoisted(() => ({
 	tauri: true,
 	roseHidden: false,
@@ -81,34 +81,34 @@ afterEach(() => {
 });
 
 describe("hide the rose (S26.1)", () => {
-	it("the panel header hides the rose and then offers to show it again", async () => {
+	it("the panel header hides the mark and then offers to show it again", async () => {
 		await renderApp("?surface=panel");
 		await waitFor(() => expect(invoked("rose_hidden")).toHaveLength(1));
-		await userEvent.click(await screen.findByRole("button", { name: "Hide the rose" }));
+		await userEvent.click(await screen.findByRole("button", { name: "Hide the mark" }));
 		expect(h.invoke).toHaveBeenCalledWith("set_rose_hidden", { hidden: true });
 
-		const show = await screen.findByRole("button", { name: "Show the rose" });
-		expect(show).toHaveAttribute("title", "Show the rose");
+		const show = await screen.findByRole("button", { name: "Show the mark" });
+		expect(show).toHaveAttribute("title", "Show the mark");
 		await userEvent.click(show);
 		expect(lastArgs("set_rose_hidden")).toEqual({ hidden: false });
-		await screen.findByRole("button", { name: "Hide the rose" });
+		await screen.findByRole("button", { name: "Hide the mark" });
 	});
 
 	it("starts from the remembered choice and follows the tray", async () => {
 		h.roseHidden = true;
 		await renderApp("?surface=panel");
-		await screen.findByRole("button", { name: "Show the rose" });
+		await screen.findByRole("button", { name: "Show the mark" });
 
 		await waitFor(() => expect(h.listeners.has("dot://rose")).toBe(true));
 		await act(async () => h.listeners.get("dot://rose")?.({ payload: { hidden: false } }));
-		await screen.findByRole("button", { name: "Hide the rose" });
+		await screen.findByRole("button", { name: "Hide the mark" });
 	});
 
-	it("keeps the computer-control banner, yolo included, while the rose is hidden", async () => {
+	it("keeps the computer-control banner, yolo included, while the mark is hidden", async () => {
 		h.roseHidden = true;
 		h.computer = { active: true, endsAt: Date.now() + 60_000, yolo: true };
 		await renderApp("?surface=panel");
-		await screen.findByRole("button", { name: "Show the rose" });
+		await screen.findByRole("button", { name: "Show the mark" });
 		const banner = await screen.findByRole("region", { name: "Computer control" });
 		expect(banner).toHaveTextContent(/yolo/i);
 	});

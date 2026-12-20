@@ -57,12 +57,12 @@ function Mark({ glow, still }: { glow: ComputerGlow; still: boolean }) {
 }
 
 /**
- * The click-through overlay where the agent acts (S28): a pink pulse on a click, a trail along a
+ * The click-through overlay where the agent acts (S28): a gold pulse on a click, a trail along a
  * drag, short markers for moves and scrolls, and an outline around the focused element for keys.
  * It shows only while the agent acts, fades out about 1.5 s after the last action, and clears at
  * once when the session ends. With reduced motion the glow is static: no pulse and no trail.
  *
- * While the Dot steps aside for an operation, the top edge of the display glows in the rose's neon
+ * While the Dot steps aside for an operation, the top edge of the display glows in the brand gold
  * and a light travels along it, apart from the fading marks. Once it is painted the overlay tells
  * the app, which waits for that before it captures or acts. With reduced motion the edge stays lit
  * and the traveling light is left out.

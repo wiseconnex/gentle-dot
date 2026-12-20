@@ -19,7 +19,7 @@ type Status =
 	| { kind: "applied" }
 	| { kind: "failed"; reason: string };
 
-function reasonOf(error: unknown, fallback = "Gentle Dot could not change the shortcut."): string {
+function reasonOf(error: unknown, fallback = "wise dots could not change the shortcut."): string {
 	if (typeof error === "string" && error) return error;
 	if (error instanceof Error && error.message) return error.message;
 	return fallback;
@@ -92,7 +92,7 @@ export function SettingsPanel({ close }: { close: () => void }) {
 			},
 			(error: unknown) => {
 				if (!live.current) return;
-				setMemoryReason(reasonOf(error, "Gentle Dot could not change the memory setting."));
+				setMemoryReason(reasonOf(error, "wise dots could not change the memory setting."));
 				setMemoryApplying(false);
 			},
 		);
@@ -129,7 +129,7 @@ export function SettingsPanel({ close }: { close: () => void }) {
 				<p className="muted">Opens and hides the panel from any app.</p>
 				{loadFailed ? (
 					<p className="settings-error" role="alert">
-						Gentle Dot could not read the current shortcut.
+						wise dots could not read the current shortcut.
 					</p>
 				) : null}
 				<div className="shortcut-row">
@@ -192,7 +192,7 @@ export function SettingsPanel({ close }: { close: () => void }) {
 				</p>
 				{memoryFailed ? (
 					<p className="settings-error" role="alert">
-						Gentle Dot could not read the memory setting.
+						wise dots could not read the memory setting.
 					</p>
 				) : null}
 				{memoryInvalid ? (

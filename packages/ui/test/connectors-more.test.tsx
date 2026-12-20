@@ -1,3 +1,5 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import {
 	APP_REQUIRED,
 	type ClientMessage,
@@ -6,9 +8,7 @@ import {
 	type ImportCandidate,
 	type ServerMessage,
 	type ServerPayload,
-} from "@gentle-dot/protocol";
-import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+} from "@wise-dots/protocol";
 import { useReducer } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { ChatSurface } from "../src/components/ChatSurface.tsx";

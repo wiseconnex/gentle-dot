@@ -1,4 +1,4 @@
-import type { ClientMessage } from "@gentle-dot/protocol";
+import type { ClientMessage } from "@wise-dots/protocol";
 import { useCallback, useEffect, useReducer, useRef } from "react";
 import { type ConnectionInfo, DotClient } from "./client.ts";
 import { initialState, reduce } from "./store.ts";

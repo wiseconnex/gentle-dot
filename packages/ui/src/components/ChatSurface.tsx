@@ -1,4 +1,4 @@
-import type { ClientMessage } from "@gentle-dot/protocol";
+import type { ClientMessage } from "@wise-dots/protocol";
 import { type DragEvent, useState } from "react";
 import { openUrl as openExternal } from "../desktop.ts";
 import { activeTitle, type DotAction, type DotState, isBusy, needsAccount } from "../store.ts";
@@ -20,10 +20,10 @@ import {
 	ExpandIcon,
 	EyeIcon,
 	EyeOffIcon,
+	MarkGlyph,
 	MinusIcon,
 	PlusIcon,
 	ProfilesIcon,
-	RoseGlyph,
 	SettingsIcon,
 	SpeakerIcon,
 	SpeakerOffIcon,
@@ -53,7 +53,7 @@ interface ChatSurfaceProps {
 	computer?: ComputerControls;
 	/** The desktop panel offers the voice engine and its optional local model (S30.5). */
 	voiceModel?: boolean;
-	/** Hiding the rose and full screen (S26), in the desktop panel only; the web page already fills the browser. */
+	/** Hiding the mark and full screen (S26), in the desktop panel only; the web page already fills the browser. */
 	panelWindow?: PanelWindowControls;
 	/** Sends files to the daemon (S31); without it the composer has no attachments. */
 	upload?: Uploader;
@@ -67,7 +67,7 @@ type SwitchMessage = Extract<ClientMessage, { type: "new_conversation" | "open_c
 
 function statusText(state: DotState): string | undefined {
 	if (state.connection === "unauthorized") {
-		return "This access key is not valid anymore. Open the page again from the Gentle Dot menu (Open in browser).";
+		return "This access key is not valid anymore. Open the page again from the wise dots menu (Open in browser).";
 	}
 	if (state.connection === "closed") return "Reconnecting to the assistant…";
 	if (state.connection === "connecting") return "Connecting…";
@@ -196,8 +196,8 @@ export function ChatSurface({
 					</>
 				) : (
 					<h1 className="assistant-name">
-						<RoseGlyph />
-						<span className="gradient-text">Gentle Dot</span>
+						<MarkGlyph />
+						<span className="gradient-text">wise dots</span>
 					</h1>
 				)}
 				<button type="button" className="icon" aria-label="Accounts" title="Accounts" onClick={openAccounts}>
@@ -242,7 +242,7 @@ export function ChatSurface({
 				) : null}
 				{panelWindow ? (
 					<>
-						<RoseButton controls={panelWindow} />
+						<MarkButton controls={panelWindow} />
 						<FullscreenButton controls={panelWindow} />
 					</>
 				) : null}
@@ -475,8 +475,8 @@ function MuteButton({ voice }: { voice: VoiceControls }) {
 	);
 }
 
-function RoseButton({ controls }: { controls: PanelWindowControls }) {
-	const label = controls.roseHidden ? "Show the rose" : "Hide the rose";
+function MarkButton({ controls }: { controls: PanelWindowControls }) {
+	const label = controls.roseHidden ? "Show the mark" : "Hide the mark";
 	return (
 		<button
 			type="button"

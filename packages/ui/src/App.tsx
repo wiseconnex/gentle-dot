@@ -1,4 +1,4 @@
-import type { ClientMessage } from "@gentle-dot/protocol";
+import type { ClientMessage } from "@wise-dots/protocol";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type ConnectionInfo, tokenFromLocation } from "./client.ts";
 import { ChatSurface } from "./components/ChatSurface.tsx";
@@ -194,7 +194,7 @@ function Assistant({ surface }: { surface: Surface }) {
 			<div className="chat chat-web">
 				<div className="status" role="status">
 					{unreachable ??
-						"This page needs your access key. On your computer, open it from the Gentle Dot menu (Open in browser); on a server, open the link with #token=<your access key>."}
+						"This page needs your access key. On your computer, open it from the wise dots menu (Open in browser); on a server, open the link with #token=<your access key>."}
 				</div>
 			</div>
 		);

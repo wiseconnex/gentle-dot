@@ -340,11 +340,11 @@ describe("GlowSurface (S28)", () => {
 		expect(rule(css, ".glow-static .glow-working-light")).toMatch(/display: none/);
 	});
 
-	it("styles the edge in the rose's neon, click-through, with a light that travels along it", () => {
+	it("styles the edge in the brand gold, click-through, with a light that travels along it", () => {
 		const css = stylesheet();
 		expect(rule(css, ".glow-working")).toMatch(/pointer-events: none/);
 		expect(rule(css, ".glow-working")).toMatch(/top: 0/);
-		expect(rule(css, ".glow-working")).toMatch(/#ff2d7a/);
+		expect(rule(css, ".glow-working")).toMatch(/#e2c187/);
 		expect(rule(css, ".glow-working-light")).toMatch(/animation: glow-travel/);
 		expect(css).toMatch(/@keyframes glow-travel \{/);
 		expect(css).not.toMatch(/\.glow-ring/);

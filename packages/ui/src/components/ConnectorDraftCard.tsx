@@ -1,4 +1,4 @@
-import { APP_REQUIRED, type ConnectorDraft } from "@gentle-dot/protocol";
+import { APP_REQUIRED, type ConnectorDraft } from "@wise-dots/protocol";
 import { useEffect, useRef } from "react";
 import type { Send } from "./types.ts";
 

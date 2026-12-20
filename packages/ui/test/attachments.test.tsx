@@ -1,6 +1,6 @@
-import type { ClientMessage, ServerMessage, ServerPayload, UploadedFile } from "@gentle-dot/protocol";
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ClientMessage, ServerMessage, ServerPayload, UploadedFile } from "@wise-dots/protocol";
 import { describe, expect, it, vi } from "vitest";
 import { ChatSurface } from "../src/components/ChatSurface.tsx";
 import { Composer } from "../src/components/Composer.tsx";

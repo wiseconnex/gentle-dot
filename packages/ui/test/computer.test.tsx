@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { APP_REQUIRED, type ConnectorInfo } from "@gentle-dot/protocol";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { APP_REQUIRED, type ConnectorInfo } from "@wise-dots/protocol";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ComputerPermissions } from "../src/computer.ts";
 import { type DotState, initialState } from "../src/store.ts";
@@ -14,7 +14,7 @@ const WINDOWS_2004_NOTE =
 const YOLO_NOTE_WITHOUT_PANIC =
 	"Yolo mode lets the assistant send, pay, delete, and submit without asking you first. It turns itself off after 1 hour or when the app quits; Stop still works.";
 const UNKNOWN_WINDOWS_NOTE =
-	"Gentle Dot cannot tell which Windows version this is, so computer control is unavailable: screenshots need Windows 10 version 2004 (build 19041) or newer.";
+	"wise dots cannot tell which Windows version this is, so computer control is unavailable: screenshots need Windows 10 version 2004 (build 19041) or newer.";
 
 const h = vi.hoisted(() => ({
 	tauri: true,
@@ -269,29 +269,29 @@ describe("while the assistant controls the Mac (S24.6)", () => {
 		expect(banner).toHaveTextContent("Controlling your Mac · 25:00 left");
 	});
 
-	it("the rose shows the in-control state and goes back when the session ends", async () => {
+	it("the mark shows the in-control state and goes back when the session ends", async () => {
 		await renderApp("?surface=dot");
 		const dot = screen.getByRole("button");
-		expect(dot.querySelector(".rose")).toHaveClass("rose-idle");
+		expect(dot.querySelector(".mark")).toHaveClass("mark-idle");
 
 		await emitState({ active: true, endsAt: Date.now() + 60_000, reason: "granted" });
-		expect(dot).toHaveAccessibleName("Gentle Dot: controlling your Mac");
+		expect(dot).toHaveAccessibleName("wise dots: controlling your Mac");
 		expect(dot).toHaveClass("dot-in_control");
-		expect(dot.querySelector(".rose")).toHaveClass("rose-control");
+		expect(dot.querySelector(".mark")).toHaveClass("mark-control");
 
 		await emitState({ active: false, reason: "panic" });
-		expect(dot).toHaveAccessibleName("Gentle Dot: ready");
+		expect(dot).toHaveAccessibleName("wise dots: ready");
 		expect(dot).not.toHaveClass("dot-in_control");
-		expect(dot.querySelector(".rose")).toHaveClass("rose-idle");
+		expect(dot.querySelector(".mark")).toHaveClass("mark-idle");
 	});
 
-	it("styles the in-control rose and the banner with the site's tokens", () => {
+	it("styles the in-control mark and the banner with the site's tokens", () => {
 		const stylesheet = "../src/styles.css";
 		const css = readFileSync(fileURLToPath(new URL(stylesheet, import.meta.url)), "utf8");
 		const rule = (selector: string) =>
 			css.match(new RegExp(`\\n${selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")} \\{([^}]*)\\}`))?.[1] ?? "";
 		expect(rule(".dot-in_control .dot-disc")).toMatch(/--rim: /);
-		expect(rule(".rose-control .rose-light path")).toMatch(/animation: rose-run/);
+		expect(rule(".mark-control .mark-art")).toMatch(/animation: mark-call/);
 		expect(rule(".computer-banner")).toMatch(/var\(--accent/);
 		expect(rule(".computer-banner")).toMatch(/border-radius: var\(--radius-md\)/);
 	});
@@ -475,12 +475,12 @@ describe("yolo mode (S24.9)", () => {
 		expect(within(banner).queryByText("Yolo")).toBeNull();
 	});
 
-	it("the rose's rim turns amber while yolo mode is on, with no separate mark", async () => {
+	it("the disc rim turns amber while yolo mode is on, with no separate mark", async () => {
 		await renderApp("?surface=dot");
 		const dot = screen.getByRole("button");
 		await emitState({ active: true, endsAt: Date.now() + 60_000, yolo: true });
 		expect(dot).toHaveClass("dot-in_control", "dot-yolo");
-		expect(dot).toHaveAccessibleName("Gentle Dot: controlling your Mac, yolo mode on");
+		expect(dot).toHaveAccessibleName("wise dots: controlling your Mac, yolo mode on");
 		expect(dot.querySelector(".dot-yolo-mark")).toBeNull();
 
 		await emitState({ active: true, endsAt: Date.now() + 60_000, yolo: false });

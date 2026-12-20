@@ -1,4 +1,4 @@
-import type { UploadedFile } from "@gentle-dot/protocol";
+import type { UploadedFile } from "@wise-dots/protocol";
 import type { ConnectionInfo } from "./client.ts";
 
 /** Uploads one file to the daemon; `uploadId` adds it to the message folder of an earlier file. */

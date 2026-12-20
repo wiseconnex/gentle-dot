@@ -1,5 +1,8 @@
 // The web PIN on a server (S25.8): the page sets it on first use, and asks for it before a connector
 // change or before allowing a sending action. Without server mode, the web page stays as it was.
+
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import {
 	APP_REQUIRED,
 	type Ask,
@@ -7,9 +10,7 @@ import {
 	type ConnectorInfo,
 	type ServerMessage,
 	type ServerPayload,
-} from "@gentle-dot/protocol";
-import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+} from "@wise-dots/protocol";
 import { useReducer } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { AskCard } from "../src/components/AskCard.tsx";

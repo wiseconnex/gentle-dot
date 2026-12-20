@@ -1,6 +1,6 @@
-import type { ClientMessage } from "@gentle-dot/protocol";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ClientMessage } from "@wise-dots/protocol";
 import { describe, expect, it, vi } from "vitest";
 import { AskCard } from "../src/components/AskCard.tsx";
 import { ChatSurface } from "../src/components/ChatSurface.tsx";
@@ -212,7 +212,7 @@ describe("ChatSurface", () => {
 				dismiss={vi.fn()}
 			/>,
 		);
-		expect(screen.getByRole("status")).toHaveTextContent("Open the page again from the Gentle Dot menu");
+		expect(screen.getByRole("status")).toHaveTextContent("Open the page again from the wise dots menu");
 	});
 
 	it("shows notices that can be dismissed", () => {

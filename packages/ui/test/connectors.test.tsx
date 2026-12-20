@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import {
 	APP_REQUIRED,
 	type ClientMessage,
 	type ConnectorInfo,
 	type ServerMessage,
 	type ServerPayload,
-} from "@gentle-dot/protocol";
-import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+} from "@wise-dots/protocol";
 import { useReducer } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { AskCard } from "../src/components/AskCard.tsx";
@@ -345,13 +345,13 @@ describe("connector changes outside the desktop app (S25.2)", () => {
 					requestId: "app-1",
 					method: "app",
 					title: "Allow Notion to create pages?",
-					message: "Waiting for your answer in the Gentle Dot app.",
+					message: "Waiting for your answer in the wise dots app.",
 				}}
 				send={vi.fn()}
 			/>,
 		);
 		expect(screen.getByText("Allow Notion to create pages?")).toBeInTheDocument();
-		expect(screen.getByText("Waiting for your answer in the Gentle Dot app.")).toBeInTheDocument();
+		expect(screen.getByText("Waiting for your answer in the wise dots app.")).toBeInTheDocument();
 		expect(screen.queryByRole("button")).toBeNull();
 	});
 });

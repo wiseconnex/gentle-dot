@@ -132,29 +132,34 @@ export function SpeakerOffIcon() {
 	);
 }
 
-/** The rose (the app's favicon drawing): who the user is talking to. */
-export function RoseGlyph() {
+/** The wise dots mark (the app's favicon drawing): who the user is talking to. */
+export function MarkGlyph() {
 	return (
 		<svg
-			className="rose-glyph"
+			className="mark-glyph"
 			width="18"
 			height="18"
-			viewBox="0 0 18 18"
-			fill="none"
-			stroke="currentColor"
-			strokeWidth="1.25"
-			strokeLinecap="round"
-			strokeLinejoin="round"
+			viewBox="0 0 1300 1300"
+			fill="currentColor"
 			aria-hidden="true"
 			focusable="false"
 		>
-			<path d="M6.6 11.1C4.2 10.3 3 8.3 3.1 5.3L5.4 6.5" />
-			<path d="M11.4 11.1C13.8 10.3 15 8.3 14.9 5.3L12.6 6.5" />
-			<path d="M5.4 6.5C5.5 3.9 7.1 2.5 9 2.5S12.5 3.9 12.6 6.5" />
-			<path d="M5.4 6.5C5.8 9.6 7.2 11.2 9 11.6C10.8 11.2 12.2 9.6 12.6 6.5" />
-			<path d="M9.05 8.7C7.7 8.7 7.2 7.3 7.9 6.5C8.6 5.8 9.9 6 10.1 6.95C10.25 7.6 9.7 8 9.15 7.8" />
-			<path d="M9 11.6C9 13.6 8.6 15.1 7.5 16.6" />
-			<path d="M8.85 13.7C10.1 12.6 12.2 12.6 13.1 13.5C12 14.6 10.2 14.7 8.85 13.7Z" />
+			<g transform="matrix(5.891595,0,0,5.891595,6.184395,6.523408)">
+				<path d="M219.393,87.514C196.646,111.657 160.144,116.292 131.661,91.756C103.419,65.089 107.108,22.45 132.561,0.666L156.733,24.896C144.23,35.704 141.705,52.765 154.261,65.846C167.016,77.719 184.377,75.548 195.037,63.266L219.393,87.514Z" />
+				<path
+					d="M219.393,87.514C196.646,111.657 160.144,116.292 131.661,91.756C103.419,65.089 107.108,22.45 132.561,0.666L156.733,24.896C144.23,35.704 141.705,52.765 154.261,65.846C167.016,77.719 184.377,75.548 195.037,63.266L219.393,87.514Z"
+					transform="matrix(0,1,-1,0,220.058812,0.065445)"
+				/>
+				<path
+					d="M219.393,87.514C196.646,111.657 160.144,116.292 131.661,91.756C103.419,65.089 107.108,22.45 132.561,0.666L156.733,24.896C144.23,35.704 141.705,52.765 154.261,65.846C167.016,77.719 184.377,75.548 195.037,63.266L219.393,87.514Z"
+					transform="matrix(-1,0,0,-1,218.553928,219.924296)"
+				/>
+				<path
+					d="M219.393,87.514C196.646,111.657 160.144,116.292 131.661,91.756C103.419,65.089 107.108,22.45 132.561,0.666L156.733,24.896C144.23,35.704 141.705,52.765 154.261,65.846C167.016,77.719 184.377,75.548 195.037,63.266L219.393,87.514Z"
+					transform="matrix(0,-1,1,0,-1.504884,218.373399)"
+				/>
+				<circle cx="578" cy="657" r="76" transform="matrix(0.211801,0,0,0.211801,-13.143863,-29.933663)" />
+			</g>
 		</svg>
 	);
 }
@@ -167,7 +172,7 @@ export function MinusIcon() {
 	);
 }
 
-/** An eye: show the floating rose again. */
+/** An eye: show the floating mark again. */
 export function EyeIcon() {
 	return (
 		<Icon>
@@ -177,7 +182,7 @@ export function EyeIcon() {
 	);
 }
 
-/** A crossed-out eye: hide the floating rose. */
+/** A crossed-out eye: hide the floating mark. */
 export function EyeOffIcon() {
 	return (
 		<Icon>

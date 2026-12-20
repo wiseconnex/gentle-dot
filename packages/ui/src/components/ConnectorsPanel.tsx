@@ -3,7 +3,7 @@ import {
 	type ConnectorInfo,
 	type ConnectorStatus,
 	type ImportCandidate,
-} from "@gentle-dot/protocol";
+} from "@wise-dots/protocol";
 import { useState } from "react";
 import type { ConnectorsState, DotAction } from "../store.ts";
 import "../accounts.css";

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 describe("ui test environment", () => {
 	it("renders React into jsdom", () => {
-		render(<p>Gentle Dot</p>);
-		expect(screen.getByText("Gentle Dot")).toBeInTheDocument();
+		render(<p>wise dots</p>);
+		expect(screen.getByText("wise dots")).toBeInTheDocument();
 	});
 });

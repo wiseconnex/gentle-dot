@@ -21,8 +21,8 @@ import type {
 	ProfileRole,
 	ServerMessage,
 	VoiceCapability,
-} from "@gentle-dot/protocol";
-import { MAX_CONNECTOR_DRAFTS } from "@gentle-dot/protocol";
+} from "@wise-dots/protocol";
+import { MAX_CONNECTOR_DRAFTS } from "@wise-dots/protocol";
 
 export interface AuthFlowState {
 	providerId: string;

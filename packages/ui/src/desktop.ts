@@ -1,5 +1,5 @@
-import type { AgentState, ClientMessage } from "@gentle-dot/protocol";
 import { invoke, isTauri } from "@tauri-apps/api/core";
+import type { AgentState, ClientMessage } from "@wise-dots/protocol";
 import type { ConnectionInfo } from "./client.ts";
 
 /** Bridge to the Tauri shell (docs/design.md §9). Every call is a no-op in the browser. */

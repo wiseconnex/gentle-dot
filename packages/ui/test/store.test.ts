@@ -1,4 +1,4 @@
-import type { ServerMessage, ServerPayload } from "@gentle-dot/protocol";
+import type { ServerMessage, ServerPayload } from "@wise-dots/protocol";
 import { describe, expect, it } from "vitest";
 import { type DotState, initialState, reduce } from "../src/store.ts";
 
