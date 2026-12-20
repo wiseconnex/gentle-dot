@@ -17,7 +17,7 @@ case "$package" in
 	export DEBIAN_FRONTEND=noninteractive
 	apt-get update -qq
 	apt-get install -y --no-install-recommends "$package"
-	installed_files() { dpkg -L gentle-dot; }
+	installed_files() { dpkg -L wise-dots; }
 	install_tools() { apt-get install -y -qq --no-install-recommends lsof procps xauth xvfb >/dev/null; }
 	;;
 *.pkg.tar.*)
@@ -26,7 +26,7 @@ case "$package" in
 	sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf
 	pacman -Sy --noconfirm >/dev/null
 	pacman -U --noconfirm "$package"
-	installed_files() { pacman -Qlq gentle-dot; }
+	installed_files() { pacman -Qlq wise-dots; }
 	install_tools() { pacman -S --noconfirm --needed lsof procps-ng xorg-server-xvfb xorg-xauth >/dev/null; }
 	;;
 *)
@@ -35,9 +35,9 @@ case "$package" in
 	;;
 esac
 
-installed_files >/tmp/gentle-dot-files
-binary=$(grep -m1 '/bin/gentle-dot$' /tmp/gentle-dot-files)
-cli=$(grep -m1 '/runtime/daemon/cli.mjs$' /tmp/gentle-dot-files)
+installed_files >/tmp/wise-dots-files
+binary=$(grep -m1 '/bin/wise-dots$' /tmp/wise-dots-files)
+cli=$(grep -m1 '/runtime/daemon/cli.mjs$' /tmp/wise-dots-files)
 runtime=$(dirname "$(dirname "$cli")")
 node="$runtime/node/bin/node"
 echo "binary: $binary"

@@ -56,9 +56,9 @@ describe("windowsReleaseConfig", () => {
 describe("windowsInstallerNames", () => {
 	it("names the NSIS and MSI files the way Tauri's bundler does", () => {
 		// Measured on this host: W8's bundles are exactly these two names at 0.1.0.
-		expect(windowsInstallerNames("Gentle Dot", "0.1.0")).toEqual({
-			nsis: "Gentle Dot_0.1.0_x64-setup.exe",
-			msi: "Gentle Dot_0.1.0_x64_en-US.msi",
+		expect(windowsInstallerNames("wise dots", "0.1.0")).toEqual({
+			nsis: "wise dots_0.1.0_x64-setup.exe",
+			msi: "wise dots_0.1.0_x64_en-US.msi",
 		});
 	});
 });
@@ -164,7 +164,7 @@ describe("windowsBuildEnv", () => {
 		const script = readFileSync(join(REPO, "scripts/package/package-windows.mjs"), "utf8");
 		expect(script).not.toMatch(/run\(\s*"pnpm"/);
 		expect(script).toMatch(
-			/pnpmInvocation\(\s*\[\s*"--filter",\s*"@gentle-dot\/desktop",\s*"exec",\s*"tauri",\s*"build"/,
+			/pnpmInvocation\(\s*\[\s*"--filter",\s*"@wise-dots\/desktop",\s*"exec",\s*"tauri",\s*"build"/,
 		);
 	});
 

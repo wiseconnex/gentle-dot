@@ -323,7 +323,7 @@ export function buildManifest({ target, versions, daemonCommit, sizeBytes, stage
 		if (!versions[key]) throw new Error(`The manifest needs the ${key} version.`);
 	if (!daemonCommit) throw new Error("The manifest needs the daemon commit.");
 	return {
-		name: "gentle-dot-runtime",
+		name: "wise-dots-runtime",
 		target,
 		versions,
 		daemonCommit,

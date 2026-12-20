@@ -108,7 +108,7 @@ describe("Windows staging install", () => {
 });
 
 describe("pnpm invocation", () => {
-	const args = ["--filter", "@gentle-dot/ui", "build"];
+	const args = ["--filter", "@wise-dots/ui", "build"];
 
 	it("runs pnpm's own JavaScript entry through Node on Windows, never a .cmd shim", () => {
 		expect(

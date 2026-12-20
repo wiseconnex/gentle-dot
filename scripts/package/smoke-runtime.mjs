@@ -74,7 +74,7 @@ async function main() {
 	if (!source || !existsSync(join(source, "daemon", "cli.mjs")))
 		throw new Error("usage: smoke-runtime --runtime <staged runtime dir> [--read-only] [--timeout <s>]");
 	const timeoutMs = Number(flag("--timeout") ?? 240) * 1000;
-	const scratch = mkdtempSync(join(tmpdir(), "gentle-dot-smoke-"));
+	const scratch = mkdtempSync(join(tmpdir(), "wise-dots-smoke-"));
 	let runtime = resolve(source);
 	if (args.includes("--read-only")) {
 		runtime = join(scratch, "runtime");

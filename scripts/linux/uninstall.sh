@@ -49,24 +49,24 @@ remove() {
 	fi
 }
 
-echo "==> Gentle Dot uninstall"
-if pgrep -x gentle-dot >/dev/null 2>&1; then
-	echo "    Gentle Dot is running. Choose Quit in its tray menu first, then run this again."
+echo "==> wise dots uninstall"
+if pgrep -x wise-dots >/dev/null 2>&1; then
+	echo "    wise dots is running. Choose Quit in its tray menu first, then run this again."
 	exit 1
 fi
 
 echo "==> Launcher and menu entries"
-# Only a link into a source tree: never someone else's gentle-dot command.
-if [ -L "$HOME/.local/bin/gentle-dot" ]; then
-	remove "$HOME/.local/bin/gentle-dot"
+# Only a link into a source tree: never someone else's wise-dots command.
+if [ -L "$HOME/.local/bin/wise-dots" ]; then
+	remove "$HOME/.local/bin/wise-dots"
 else
-	echo "    not found: $HOME/.local/bin/gentle-dot (or not a link; left alone)"
+	echo "    not found: $HOME/.local/bin/wise-dots (or not a link; left alone)"
 fi
-remove "$DATA_HOME/applications/gentle-dot.desktop"
-remove "$CONFIG_HOME/autostart/Gentle Dot.desktop"
+remove "$DATA_HOME/applications/wise-dots.desktop"
+remove "$CONFIG_HOME/autostart/wise dots.desktop"
 
 echo "==> Private Node.js"
-remove "$DATA_HOME/gentle-dot"
+remove "$DATA_HOME/wise-dots"
 
 echo "==> Assistant data"
 if [ "$PURGE" = 1 ] && [ -d "$HOME/.gentle-dot" ]; then

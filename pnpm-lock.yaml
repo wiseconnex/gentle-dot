@@ -47,7 +47,7 @@ importers:
       '@earendil-works/pi-tui':
         specifier: 1.8.0
         version: 1.8.0
-      '@gentle-dot/protocol':
+      '@wise-dots/protocol':
         specifier: workspace:*
         version: link:../protocol
       gentle-pi:
@@ -71,7 +71,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@gentle-dot/protocol':
+      '@wise-dots/protocol':
         specifier: workspace:*
         version: link:../protocol
       '@tauri-apps/api':

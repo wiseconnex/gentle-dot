@@ -1,4 +1,4 @@
-# Gentle Dot for a server (for example a HostGator VPS). See docs/deploy-vps.md.
+# wise dots for a server (for example a HostGator VPS). See docs/deploy-vps.md.
 
 FROM golang:1-bookworm AS engram
 RUN go install github.com/Gentleman-Programming/engram/v3/cmd/engram@latest
@@ -14,7 +14,7 @@ COPY apps/desktop/package.json apps/desktop/
 RUN pnpm install --frozen-lockfile
 COPY packages packages
 COPY tsconfig.base.json ./
-RUN pnpm --filter @gentle-dot/ui build
+RUN pnpm --filter @wise-dots/ui build
 
 FROM node:24-bookworm-slim
 COPY --from=build /app /app
@@ -32,7 +32,7 @@ RUN apt-get update \
 	&& chown -R root:root /app \
 	&& chmod -R a+rX,go-w /app
 COPY --from=engram /go/bin/engram /usr/local/bin/engram
-COPY docker/entrypoint.sh /usr/local/bin/gentle-dot-entrypoint
+COPY docker/entrypoint.sh /usr/local/bin/wise-dots-entrypoint
 WORKDIR /home/dot
 ENV GENTLE_DOT_HOST=0.0.0.0 \
 	GENTLE_DOT_PORT=4317 \
@@ -43,4 +43,4 @@ ENV GENTLE_DOT_HOST=0.0.0.0 \
 	GENTLE_DOT_ENGRAM_DATA_DIR=/home/dot/.engram
 EXPOSE 4317
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:4317/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
-ENTRYPOINT ["tini", "--", "gentle-dot-entrypoint"]
+ENTRYPOINT ["tini", "--", "wise-dots-entrypoint"]

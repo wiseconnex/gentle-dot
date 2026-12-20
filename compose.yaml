@@ -1,9 +1,9 @@
-# Gentle Dot on a server. Create .env first (docs/deploy-vps.md, step 3).
+# wise dots on a server. Create .env first (docs/deploy-vps.md, step 3).
 # Default: the daemon listens on the VPS loopback only, and the existing web server
 # (Apache on a cPanel/WHM VPS such as HostGator) proxies HTTPS to it.
 # Without a web server, start the bundled Caddy too: docker compose --profile caddy up -d
 services:
-  gentle-dot:
+  wise-dots:
     build: .
     restart: unless-stopped
     environment:
@@ -35,7 +35,7 @@ services:
     profiles: ["caddy"]
     restart: unless-stopped
     depends_on:
-      - gentle-dot
+      - wise-dots
     environment:
       DOT_DOMAIN: ${DOT_DOMAIN}
       DOT_USER: ${DOT_USER:-}

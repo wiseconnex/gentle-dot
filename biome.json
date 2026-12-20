@@ -6,6 +6,7 @@
 			"!**/node_modules",
 			"!**/dist",
 			"!apps/desktop/src-tauri/target",
+			"!apps/engram-guard/target",
 			"!apps/desktop/src-tauri/gen",
 			"!odd",
 			"!build",

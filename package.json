@@ -1,5 +1,5 @@
 {
-	"name": "gentle-dot",
+	"name": "wise-dots",
 	"private": true,
 	"type": "module",
 	"engines": {
@@ -7,8 +7,8 @@
 	},
 	"packageManager": "pnpm@11.5.0",
 	"scripts": {
-		"dev": "pnpm --filter @gentle-dot/ui build && node packages/daemon/src/cli.ts",
-		"build": "pnpm --filter @gentle-dot/ui build",
+		"dev": "pnpm --filter @wise-dots/ui build && node packages/daemon/src/cli.ts",
+		"build": "pnpm --filter @wise-dots/ui build",
 		"package:runtime": "node scripts/package/stage-runtime.mjs",
 		"start": "node packages/daemon/src/cli.ts",
 		"test": "vitest run",

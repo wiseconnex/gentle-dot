@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts the Gentle Dot daemon in the foreground, as root inside the container: in server mode
+# Starts the wise dots daemon in the foreground, as root inside the container: in server mode
 # (GENTLE_DOT_VPS=1, docs/deploy-vps.md) it starts the engine as dot and stdio connector servers as
 # dotmcp, and keeps its own files out of their reach. The engine starts its own memory server.
 set -eu
