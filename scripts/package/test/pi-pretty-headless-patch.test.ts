@@ -13,5 +13,9 @@ it("patches pi-pretty so the FFF indexer never starts in headless sessions", () 
 	const text = read(`patches/${patch}`);
 	expect(text).toContain('ctx.mode !== "tui"');
 	expect(text).toContain("fffService");
+	// gentle-pi imports the package by name, so the compiled dist entry is what
+	// actually runs; the patch must cover both.
+	expect(text).toContain("diff --git a/dist/index.js b/dist/index.js");
+	expect(text).toContain("diff --git a/src/index.ts b/src/index.ts");
 	expect(read("pnpm-workspace.yaml")).toContain("@heyhuynhgiabuu/pi-pretty@0.6.27");
 });

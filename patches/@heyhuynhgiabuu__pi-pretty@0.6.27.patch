@@ -1,3 +1,18 @@
+diff --git a/dist/index.js b/dist/index.js
+index 4f9e466bc9bb29e3a80c98decea3f99763099b72..ce18595fc758ce21daf759ea15e0ac9acf53b64d 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -245,7 +245,9 @@ export default async function piPrettyExtension(pi, deps) {
+             workingSessionName = safeSessionName(ctx);
+             await installIndicator(ctx);
+         }
+-        if (!fffService)
++        // wise dots fork patch (no OOM in the wise-dots daemon): FFF is a TUI
++        // accelerator and must not start in headless RPC sessions.
++        if (!fffService || ctx.mode !== "tui")
+             return;
+         try {
+             // Try dynamic import if sync require failed
 diff --git a/src/index.ts b/src/index.ts
 index d00845a705ae2a5b824e0248065ce4af2ef44286..06106b914ba2e8d8e1eca1b9a6fcd204287da74e 100644
 --- a/src/index.ts
