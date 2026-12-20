@@ -16,7 +16,7 @@ import { expectPosixMode } from "./support/posix-modes.ts";
 const scratchDirs: string[] = [];
 
 function scratch(): string {
-	const dir = mkdtempSync(join(tmpdir(), "gentle-dot-claim-"));
+	const dir = mkdtempSync(join(tmpdir(), "wise-dots-claim-"));
 	scratchDirs.push(dir);
 	return dir;
 }

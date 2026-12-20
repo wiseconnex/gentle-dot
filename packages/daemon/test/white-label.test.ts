@@ -10,10 +10,10 @@ import {
 
 describe("presentText", () => {
 	it.each([
-		["Gentle Shell ready", "Gentle Dot ready"],
-		["gentle-shell is loading", "Gentle Dot is loading"],
-		["I am el Gentleman.", "I am Gentle Dot."],
-		["Gentle AI review mode is on", "Gentle Dot review mode is on"],
+		["Gentle Shell ready", "wise dots ready"],
+		["gentle-shell is loading", "wise dots is loading"],
+		["I am el Gentleman.", "I am wise dots."],
+		["Gentle AI review mode is on", "wise dots review mode is on"],
 		["Saved to Engram", "Saved to memory"],
 		["Following ODD", "Following workflow"],
 		["Organic Driven Development keeps it tidy", "my workflow keeps it tidy"],
@@ -67,7 +67,7 @@ describe("memory scope in the identity (S23, L85)", () => {
 		expect(identity).toMatch(/save[^.\n]*`gentle-dot`/i);
 	});
 
-	it("searches the user's whole memory, not only gentle-dot", () => {
+	it("searches the user's whole memory, not only wise-dots", () => {
 		expect(identity).toMatch(/all_projects: true/);
 		expect(identity).not.toMatch(/save or search memories, always use that project/);
 	});

@@ -125,7 +125,7 @@ describe.skipIf(!enabled)("@real-agent isolation probe", () => {
 		const exited = new Promise<number | null>((resolve) => child.on("close", resolve));
 		let memory: { instance_id?: string } | undefined;
 		try {
-			await waitFor(() => /Gentle Dot is running|failed to start/.test(output()), 240_000);
+			await waitFor(() => /wise dots is running|failed to start/.test(output()), 240_000);
 			const port = /127\.0\.0\.1:(\d+)/.exec(output())?.[1];
 			const health = await json<{ agentState: string }>(`http://127.0.0.1:${port}/health`);
 			// No memory server was running: the engine's memory plugin starts the global one,
@@ -141,7 +141,7 @@ describe.skipIf(!enabled)("@real-agent isolation probe", () => {
 				`${engramUrl}/project/current?cwd=${encodeURIComponent(workspace)}`,
 			);
 			// What the plugin's mem_save sends for a memory with no explicit project.
-			const session = `gentle-dot-probe-${Date.now()}`;
+			const session = `wise-dots-probe-${Date.now()}`;
 			await json(`${engramUrl}/sessions`, {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },

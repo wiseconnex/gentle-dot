@@ -19,7 +19,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ServerMessage } from "@gentle-dot/protocol";
+import type { ServerMessage } from "@wise-dots/protocol";
 import { afterEach, describe, expect, it } from "vitest";
 import WebSocket from "ws";
 import { type DotDaemon, startDaemon } from "../src/daemon.ts";
@@ -67,7 +67,7 @@ function engineFiles(dataDir: string): { path: string; uid: number; text: string
 async function setup(plant: (dataDir: string, engineUid: number) => void = () => {}) {
 	const engine = lookupUser(ENGINE_USER ?? "", readFileSync("/etc/passwd", "utf8"));
 	const connector = lookupUser(CONNECTOR_USER ?? "", readFileSync("/etc/passwd", "utf8"));
-	const dataDir = mkdtempSync(join(tmpdir(), "gentle-dot-root-"));
+	const dataDir = mkdtempSync(join(tmpdir(), "wise-dots-root-"));
 	for (const name of ENGINE_DIRS) mkdirSync(join(dataDir, name), { recursive: true });
 	plant(dataDir, engine.uid);
 	const env = { ...process.env };

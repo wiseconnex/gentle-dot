@@ -1,10 +1,10 @@
 {
-	"name": "@gentle-dot/daemon",
+	"name": "@wise-dots/daemon",
 	"version": "0.1.0",
 	"private": true,
 	"type": "module",
 	"bin": {
-		"gentle-dot": "./src/cli.ts"
+		"wise-dots": "./src/cli.ts"
 	},
 	"scripts": {
 		"build:runtime": "node scripts/build-runtime.ts",
@@ -15,7 +15,7 @@
 		"@earendil-works/pi-coding-agent": "1.8.0",
 		"@earendil-works/pi-mcp": "1.8.0",
 		"@earendil-works/pi-tui": "1.8.0",
-		"@gentle-dot/protocol": "workspace:*",
+		"@wise-dots/protocol": "workspace:*",
 		"gentle-pi": "5.2.1",
 		"jiti": "2.7.0",
 		"ws": "^8.23.1"

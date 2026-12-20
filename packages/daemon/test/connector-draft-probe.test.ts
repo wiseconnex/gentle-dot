@@ -13,7 +13,7 @@ import { createServer as createHttpServer } from "node:http";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { ServerMessage } from "@gentle-dot/protocol";
+import type { ServerMessage } from "@wise-dots/protocol";
 import { describe, expect, it } from "vitest";
 import WebSocket from "ws";
 import { bundledMcpCli } from "../src/connectors.ts";
@@ -175,7 +175,7 @@ describe.skipIf(!enabled)("@real-agent T18b connector probe", () => {
 		const exited = new Promise<void>((resolve) => child.on("close", () => resolve()));
 		const messages: ServerMessage[] = [];
 		try {
-			await waitFor(() => /Gentle Dot is running|failed to start/.test(output), 300_000);
+			await waitFor(() => /wise dots is running|failed to start/.test(output), 300_000);
 			const port = /127\.0\.0\.1:(\d+)/.exec(output)?.[1];
 			const health = async () =>
 				((await (await fetch(`http://127.0.0.1:${port}/health`)).json()) as { agentState: string })

@@ -244,6 +244,10 @@ describe("MCP proxy: the engine's side (S25.4)", () => {
 		expect(upstream.state.connects).toBe(1);
 		await client.listTools();
 		expect(upstream.state.connects).toBe(1);
+		// The upstream MCP client name is an internal, already-deployed identifier: keep it.
+		expect(upstream.requests.find(({ method }) => method === "initialize")?.params.clientInfo).toMatchObject({
+			name: "gentle-dot",
+		});
 	});
 });
 

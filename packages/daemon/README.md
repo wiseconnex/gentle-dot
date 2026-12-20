@@ -1,4 +1,4 @@
-# Gentle Dot daemon
+# wise dots daemon
 
 ## Explicit Windows addon build
 
