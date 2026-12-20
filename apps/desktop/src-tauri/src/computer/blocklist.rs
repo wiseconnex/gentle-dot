@@ -1,4 +1,4 @@
-//! Apps no action may target (S24.4): Gentle Dot itself, System Settings, the login and
+//! Apps no action may target (S24.4): wise dots itself, System Settings, the login and
 //! authorization prompts, Keychain Access, and the known password managers.
 //!
 //! Each platform has its own list. On Windows the bundle id is the executable's file name
@@ -20,7 +20,7 @@ struct Entry {
     names: &'static [&'static str],
 }
 
-pub const GENTLE_DOT_BUNDLE: &str = "dev.gentleman.gentle-dot";
+pub const WISE_DOTS_BUNDLE: &str = "com.wiseconnex.wisedots";
 
 /// The name Windows gives an app it does not identify (a process it does not let be queried, a
 /// Store frame whose app is not found). It is blocked: an action aimed there is refused.
@@ -28,7 +28,7 @@ pub const UNIDENTIFIED: &str = "Unidentified app";
 
 /// macOS.
 const MACOS: &[Entry] = &[
-    Entry { label: "Gentle Dot", bundles: &[GENTLE_DOT_BUNDLE], names: &["Gentle Dot"] },
+    Entry { label: "wise dots", bundles: &[WISE_DOTS_BUNDLE], names: &["wise dots"] },
     Entry {
         label: "System Settings",
         bundles: &["com.apple.systempreferences"],
@@ -68,7 +68,7 @@ const MACOS: &[Entry] = &[
 /// Windows: Settings and Control Panel, Windows Security, the UAC, credential, and sign-in
 /// prompts, Credential Manager, and the known password managers.
 const WINDOWS: &[Entry] = &[
-    Entry { label: "Gentle Dot", bundles: &["gentle-dot"], names: &["Gentle Dot"] },
+    Entry { label: "wise dots", bundles: &["wise-dots"], names: &["wise dots"] },
     Entry { label: "Settings", bundles: &["systemsettings"], names: &["Settings", "Windows Settings"] },
     Entry { label: "Control Panel", bundles: &["control"], names: &["Control Panel"] },
     Entry {
@@ -115,7 +115,7 @@ fn bundle_matches(bundle: &str, blocked: &str) -> bool {
     bundle == blocked || bundle.strip_prefix(&blocked).is_some_and(|rest| rest.starts_with('.'))
 }
 
-/// Why `app` may not be targeted, or `None` when it may. `own_pid` catches Gentle Dot
+/// Why `app` may not be targeted, or `None` when it may. `own_pid` catches wise dots
 /// when it runs unbundled (a development build has no bundle id).
 pub fn blocked_reason(app: &AppIdentity, own_pid: i32) -> Option<&'static str> {
     blocked_reason_on(PLATFORM, app, own_pid)
@@ -207,7 +207,7 @@ mod tests {
             ("com.dashlane.dashlanephonefinal", "Dashlane"),
             ("com.lastpass.LastPass", "LastPass"),
             ("com.apple.Passwords", "Passwords"),
-            ("dev.gentleman.gentle-dot", "Gentle Dot"),
+            ("com.wiseconnex.wisedots", "wise dots"),
             ("com.apple.UserNotificationCenter", "UserNotificationCenter"),
             ("com.apple.LocalAuthentication.UIAgent", "LocalAuthentication"),
             ("com.apple.CoreServicesUIAgent", "CoreServicesUIAgent"),
@@ -240,9 +240,9 @@ mod tests {
     }
 
     #[test]
-    fn gentle_dot_is_blocked_by_its_own_pid() {
-        let unbundled = AppIdentity { pid: OWN_PID, bundle_id: None, name: "gentle-dot".into() };
-        assert_eq!(mac_reason(&unbundled, OWN_PID), Some("Gentle Dot"));
+    fn wise_dots_is_blocked_by_its_own_pid() {
+        let unbundled = AppIdentity { pid: OWN_PID, bundle_id: None, name: "wise-dots".into() };
+        assert_eq!(mac_reason(&unbundled, OWN_PID), Some("wise dots"));
     }
 
     #[test]
@@ -278,7 +278,7 @@ mod tests {
     #[test]
     fn every_listed_windows_executable_is_blocked() {
         let cases = [
-            ("gentle-dot.exe", "Gentle Dot"),
+            ("wise-dots.exe", "wise dots"),
             ("SystemSettings.exe", "Settings"),
             ("control.exe", "Control Panel"),
             ("SecHealthUI.exe", "Windows Security"),
@@ -307,9 +307,9 @@ mod tests {
     }
 
     #[test]
-    fn gentle_dot_is_blocked_by_its_own_pid_on_windows_too() {
+    fn wise_dots_is_blocked_by_its_own_pid_on_windows_too() {
         let own = AppIdentity { pid: OWN_PID, bundle_id: Some("whatever.exe".into()), name: "x".into() };
-        assert_eq!(windows_reason(&own), Some("Gentle Dot"));
+        assert_eq!(windows_reason(&own), Some("wise dots"));
     }
 
     #[test]

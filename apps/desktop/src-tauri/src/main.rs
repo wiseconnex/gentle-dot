@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    gentle_dot_lib::run();
+    wise_dots_lib::run();
 }

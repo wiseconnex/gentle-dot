@@ -1,5 +1,5 @@
 //! Tauri wiring: windows, commands, tray menu, global shortcut, Dot snapping,
-//! hiding the rose, the full-screen panel, voice input, the shortcut chosen in Settings,
+//! hiding the mark, the full-screen panel, voice input, the shortcut chosen in Settings,
 //! the daemon lifecycle (design §9), and the app's private channel to the daemon (S25.1–S25.3).
 
 use crate::app_channel;
@@ -41,7 +41,7 @@ use tauri_plugin_opener::OpenerExt;
 pub(crate) const DOT: &str = "dot";
 pub(crate) const PANEL: &str = "panel";
 const TRAY: &str = "main";
-/// The Dot window, in points: a 66 pt black disc with the rose, plus a 3 pt
+/// The Dot window, in points: a 66 pt dark disc with the mark, plus a 3 pt
 /// ring for its shadow. About the screen area of the earlier 64 × 84 rose.
 const DOT_SIZE: (f64, f64) = (72.0, 72.0);
 const PANEL_SIZE: (f64, f64) = (420.0, 640.0);
@@ -75,7 +75,7 @@ struct Shell {
 }
 
 /// The Dot and the panel as computer control hides them during a call (S1, S5): never through
-/// `hide_panel` or `show_panel`, so the remembered spot, the full-screen frame, the rose choice,
+/// `hide_panel` or `show_panel`, so the remembered spot, the full-screen frame, the mark choice,
 /// and the keyboard focus stay as they were. Main thread only.
 struct ShellWindows(AppHandle);
 
@@ -111,7 +111,7 @@ impl working::Windows for ShellWindows {
         #[cfg(not(any(target_os = "macos", windows)))]
         let shown = window.show().map_err(err);
         if let Err(error) = shown {
-            eprintln!("gentle-dot: cannot show the {part:?} again: {error}");
+            eprintln!("wise-dots: cannot show the {part:?} again: {error}");
         }
     }
 
@@ -130,15 +130,15 @@ impl working::Windows for ShellWindows {
     }
 }
 
-/// The tray's rose item, relabeled when the rose is hidden or shown.
+/// The tray's mark item, relabeled when the mark is hidden or shown.
 struct RoseMenuItem(MenuItem<tauri::Wry>);
 
 /// The tray's "Open" item, whose accelerator label follows the shortcut (S33.3).
 struct OpenMenuItem(MenuItem<tauri::Wry>);
 
-/// On native Wayland the desktop binds `gentle-dot --toggle` itself.
+/// On native Wayland the desktop binds `wise-dots --toggle` itself.
 const DESKTOP_OWNS_SHORTCUTS: &str =
-    "On this desktop, global shortcuts are set in the system keyboard settings: bind `gentle-dot --toggle` there.";
+    "On this desktop, global shortcuts are set in the system keyboard settings: bind `wise-dots --toggle` there.";
 
 /// Where `show_panel` puts the panel.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -163,9 +163,9 @@ fn panel_placement(places_windows: bool, full_screen: bool, rose_hidden: bool) -
 
 fn rose_menu_label(hidden: bool) -> &'static str {
     if hidden {
-        "Show the rose"
+        "Show the mark"
     } else {
-        "Hide the rose"
+        "Hide the mark"
     }
 }
 
@@ -217,7 +217,7 @@ impl app_channel::Handler for ChannelService {
         thread::spawn(move || {
             let params = serde_json::json!({ "url": endpoint.url, "token": endpoint.token });
             if let Err(error) = channel.request("computer_register", params, REGISTER_TIMEOUT) {
-                eprintln!("gentle-dot: computer control was not registered with the assistant: {error}");
+                eprintln!("wise-dots: computer control was not registered with the assistant: {error}");
             }
         });
     }
@@ -471,7 +471,7 @@ impl shortcut::Host for ShortcutHost<'_> {
 
     fn unbind(&self, shortcut: &str) {
         if let Err(error) = self.app.global_shortcut().unregister(shortcut) {
-            eprintln!("gentle-dot: cannot release shortcut `{shortcut}`: {error}");
+            eprintln!("wise-dots: cannot release shortcut `{shortcut}`: {error}");
         }
     }
 
@@ -647,7 +647,7 @@ fn spawn_snapper(app: AppHandle) -> mpsc::Sender<()> {
                 }
             }
             if let Err(error) = snap_dot(&app) {
-                eprintln!("gentle-dot: cannot snap the Dot: {error}");
+                eprintln!("wise-dots: cannot snap the Dot: {error}");
             }
         }
     });
@@ -760,7 +760,7 @@ fn build_windows(
     }
     // Set the size again once the window is in place, so it is exactly DOT_SIZE points there.
     dot.set_size(LogicalSize::new(DOT_SIZE.0, DOT_SIZE.1))?;
-    // A hidden rose stays placed, ready for "Show the rose".
+    // A hidden rose stays placed, ready for "Show the mark".
     if !rose_hidden {
         dot.show()?;
     }
@@ -838,7 +838,7 @@ fn build_tray(app: &AppHandle, config: &DesktopConfig, rose_hidden: bool) -> tau
     TrayIconBuilder::with_id(TRAY)
         .icon(Image::from_bytes(TrayGlyph::Unavailable.image(Os::CURRENT))?)
         .icon_as_template(is_template(Os::CURRENT))
-        .tooltip("Gentle Dot")
+        .tooltip("wise dots")
         .menu(&menu)
         .show_menu_on_left_click(true)
         .on_menu_event(move |app, event| {
@@ -878,16 +878,16 @@ fn rose_hidden_state(app: &AppHandle) -> bool {
 }
 
 fn show_message(app: &AppHandle, kind: MessageDialogKind, text: &str) {
-    // Gentle Dot's own task dialog on Windows: its life is known exactly, so computer-control
+    // wise dots' own task dialog on Windows: its life is known exactly, so computer-control
     // captures are held off while it shows (the plugin's box closes on another thread, and its
     // close can be reported late or not at all).
     #[cfg(windows)]
     {
         let _ = app;
-        crate::alert::tell("Gentle Dot", text, matches!(kind, MessageDialogKind::Error));
+        crate::alert::tell("wise dots", text, matches!(kind, MessageDialogKind::Error));
     }
     #[cfg(not(windows))]
-    app.dialog().message(text).title("Gentle Dot").kind(kind).show(|_| {});
+    app.dialog().message(text).title("wise dots").kind(kind).show(|_| {});
 }
 
 fn open_in_browser(app: &AppHandle) -> CommandResult {
@@ -934,7 +934,7 @@ fn register_panic_shortcut(app: &AppHandle) {
     let registered = app.global_shortcut().on_shortcut(computer::PANIC_SHORTCUT, handler);
     computer::set_panic_shortcut_registered(registered.is_ok());
     if let Err(error) = registered {
-        eprintln!("gentle-dot: the computer-control panic shortcut is unavailable: {error}");
+        eprintln!("wise-dots: the computer-control panic shortcut is unavailable: {error}");
         show_message(app, MessageDialogKind::Warning, computer::PANIC_UNAVAILABLE_TEXT);
     }
 }
@@ -943,7 +943,7 @@ fn register_panic_shortcut(app: &AppHandle) {
 fn toggle_on_press(app: &AppHandle, _: &Shortcut, event: ShortcutEvent) {
     if event.state() == ShortcutState::Pressed {
         if let Err(error) = toggle_panel(app.clone()) {
-            eprintln!("gentle-dot: cannot toggle the panel: {error}");
+            eprintln!("wise-dots: cannot toggle the panel: {error}");
         }
     }
 }
@@ -953,7 +953,7 @@ fn register_shortcut(app: &AppHandle, shortcut: &str) -> Option<String> {
     let default = config::default_shortcut();
     match app.global_shortcut().on_shortcut(shortcut, toggle_on_press) {
         Ok(()) => return Some(shortcut.to_string()),
-        Err(error) => eprintln!("gentle-dot: shortcut `{shortcut}` is unavailable ({error}); using {default}"),
+        Err(error) => eprintln!("wise-dots: shortcut `{shortcut}` is unavailable ({error}); using {default}"),
     }
     if shortcut != default && app.global_shortcut().on_shortcut(default, toggle_on_press).is_ok() {
         return Some(default.to_string());
@@ -961,14 +961,14 @@ fn register_shortcut(app: &AppHandle, shortcut: &str) -> Option<String> {
     None
 }
 
-/// A launch of `gentle-dot` (usually `--toggle` from a desktop shortcut) reaches the running app.
+/// A launch of `wise-dots` (usually `--toggle` from a desktop shortcut) reaches the running app.
 fn handle_launch(app: &AppHandle, args: &[String]) {
     let result = match platform::launch_request(args) {
         LaunchRequest::Toggle => toggle_panel(app.clone()),
         LaunchRequest::Show => show_panel(app),
     };
     if let Err(error) = result {
-        eprintln!("gentle-dot: cannot show the panel: {error}");
+        eprintln!("wise-dots: cannot show the panel: {error}");
     }
 }
 
@@ -985,7 +985,7 @@ pub fn run() {
     let config = match config::load_config() {
         Ok(config) => config,
         Err(error) => {
-            eprintln!("gentle-dot: {error}");
+            eprintln!("wise-dots: {error}");
             std::process::exit(1);
         }
     };
@@ -1045,14 +1045,14 @@ pub fn run() {
                     .with_channel(Arc::new(service))
                     .on_ready(Arc::new(move || {
                         if let Err(error) = announcer.emit(ASSISTANT_READY, ()) {
-                            eprintln!("gentle-dot: cannot tell the windows the assistant is ready: {error}");
+                            eprintln!("wise-dots: cannot tell the windows the assistant is ready: {error}");
                         }
                     })),
             );
             let (starter, notifier) = (daemon.clone(), handle.clone());
             thread::spawn(move || {
                 if let Err(error) = starter.ensure_running(DAEMON_START_TIMEOUT) {
-                    eprintln!("gentle-dot: {error}");
+                    eprintln!("wise-dots: {error}");
                     // Another daemon holds the port (S35.2): say so, with the way out, instead of using it.
                     if starter.refusal().is_some() {
                         show_message(&notifier, MessageDialogKind::Warning, &error);
@@ -1099,7 +1099,7 @@ pub fn run() {
                 });
             } else {
                 eprintln!(
-                    "gentle-dot: native Wayland: the desktop places the windows and owns shortcuts; bind `gentle-dot --toggle` (docs/linux-testing.md)"
+                    "wise-dots: native Wayland: the desktop places the windows and owns shortcuts; bind `wise-dots --toggle` (docs/linux-testing.md)"
                 );
             }
             // Started by the shortcut while not running: open the panel right away.
@@ -1110,14 +1110,14 @@ pub fn run() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("failed to build Gentle Dot")
+        .expect("failed to build wise dots")
         .run(|app, event| {
             if let RunEvent::Exit = event {
                 #[cfg(unix)]
                 app.state::<Shell>().daemon.stop();
                 #[cfg(windows)]
                 if let Err(reason) = app.state::<Shell>().daemon.stop() {
-                    eprintln!("gentle-dot: Windows shutdown was not confirmed: {reason}");
+                    eprintln!("wise-dots: Windows shutdown was not confirmed: {reason}");
                 }
             }
         });
@@ -1153,8 +1153,8 @@ mod tests {
 
     #[test]
     fn the_rose_item_offers_the_opposite_of_its_state() {
-        assert_eq!(rose_menu_label(false), "Hide the rose");
-        assert_eq!(rose_menu_label(true), "Show the rose");
+        assert_eq!(rose_menu_label(false), "Hide the mark");
+        assert_eq!(rose_menu_label(true), "Show the mark");
     }
 
     #[test]

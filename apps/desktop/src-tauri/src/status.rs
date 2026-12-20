@@ -2,7 +2,7 @@
 
 use crate::platform::Os;
 
-/// The menu bar rose (`docs/brand/rose-glyph.svg`), one image per state family,
+/// The menu bar mark (`docs/brand/isotipo.svg`), one image per state family,
 /// rendered by `apps/desktop/scripts/make-icon.mjs`. On macOS they are 36 px template
 /// images, drawn at 18 pt on Retina menu bars. Linux panels can be light or dark and
 /// do not tint icons, so Linux gets 32 px glyphs in a light gray with a dark outline.
@@ -74,7 +74,7 @@ pub fn tray_status(state: &str) -> Option<TrayStatus> {
         "error" => ("Error", TrayGlyph::Unavailable),
         _ => return None,
     };
-    Some(TrayStatus { tooltip: format!("Gentle Dot — {label}"), glyph })
+    Some(TrayStatus { tooltip: format!("wise dots — {label}"), glyph })
 }
 
 #[cfg(test)]
@@ -93,7 +93,7 @@ mod tests {
             ("error", "Error"),
         ];
         for (state, label) in cases {
-            assert_eq!(tray_status(state).unwrap().tooltip, format!("Gentle Dot — {label}"), "{state}");
+            assert_eq!(tray_status(state).unwrap().tooltip, format!("wise dots — {label}"), "{state}");
         }
     }
 

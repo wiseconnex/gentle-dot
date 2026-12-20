@@ -319,7 +319,7 @@ impl Shared {
         let staging = self.staging();
         let outcome = self.install(&staging, cancel);
         if let Err(error) = clear(&staging) {
-            eprintln!("gentle-dot: cannot remove {}: {error}", staging.display());
+            eprintln!("wise-dots: cannot remove {}: {error}", staging.display());
         }
         *lock(&self.job) = None;
         (self.events)(match outcome {
@@ -611,7 +611,7 @@ mod tests {
     }
 
     fn temp_root(name: &str) -> PathBuf {
-        let root = std::env::temp_dir().join(format!("gentle-dot-model-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("wise-dots-model-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         root
     }

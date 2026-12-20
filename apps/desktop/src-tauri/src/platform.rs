@@ -1,6 +1,6 @@
 //! Platform decisions for the desktop shell (design §9), kept pure so they are tested on
 //! every OS: the GDK backend on Linux, who places the windows, the panel URL, the home folder,
-//! and what a second launch (`gentle-dot --toggle`) asks the running app to do.
+//! and what a second launch (`wise-dots --toggle`) asks the running app to do.
 //!
 //! The OS-agnostic decisions live here; translating one into a Tauri type is the caller's job
 //! (`shell.rs` maps [`WindowEffect`] onto `tauri::window::Effect`). The decisions stay pure over
@@ -245,8 +245,8 @@ mod windows_facts {
 }
 
 /// Window titles. Hyprland rules (`scripts/linux/hyprland/`) match them, so keep them stable.
-pub const DOT_TITLE: &str = "Gentle Dot";
-pub const PANEL_TITLE: &str = "Gentle Dot Panel";
+pub const DOT_TITLE: &str = "wise dots";
+pub const PANEL_TITLE: &str = "wise dots Panel";
 
 /// The panel page for a resolved [`WindowEffect`]. Without a backdrop effect, `effects=none` makes
 /// the UI paint an opaque background. Taking the effect rather than the OS is what keeps the URL
@@ -409,10 +409,10 @@ mod tests {
     #[test]
     fn toggle_argument_toggles_the_panel() {
         let args = |list: &[&str]| list.iter().map(|s| s.to_string()).collect::<Vec<_>>();
-        assert_eq!(launch_request(&args(&["gentle-dot", "--toggle"])), LaunchRequest::Toggle);
-        assert_eq!(launch_request(&args(&["/opt/gentle-dot", "--verbose", "--toggle"])), LaunchRequest::Toggle);
-        assert_eq!(launch_request(&args(&["gentle-dot"])), LaunchRequest::Show);
-        assert_eq!(launch_request(&args(&["gentle-dot", "toggle", "--toggled"])), LaunchRequest::Show);
+        assert_eq!(launch_request(&args(&["wise-dots", "--toggle"])), LaunchRequest::Toggle);
+        assert_eq!(launch_request(&args(&["/opt/wise-dots", "--verbose", "--toggle"])), LaunchRequest::Toggle);
+        assert_eq!(launch_request(&args(&["wise-dots"])), LaunchRequest::Show);
+        assert_eq!(launch_request(&args(&["wise-dots", "toggle", "--toggled"])), LaunchRequest::Show);
         // The program path is never read as an argument.
         assert_eq!(launch_request(&args(&["--toggle"])), LaunchRequest::Show);
         assert_eq!(launch_request(&[]), LaunchRequest::Show);
@@ -607,10 +607,10 @@ mod tests {
         for snippet in [HYPRLAND_LUA, HYPRLAND_CONF] {
             assert!(snippet.contains(&format!("^({DOT_TITLE})$")), "{snippet}");
             assert!(snippet.contains(&format!("^({PANEL_TITLE})$")), "{snippet}");
-            assert!(snippet.contains("gentle-dot --toggle"), "{snippet}");
+            assert!(snippet.contains("wise-dots --toggle"), "{snippet}");
         }
     }
 
-    const HYPRLAND_LUA: &str = include_str!("../../../../scripts/linux/hyprland/gentle-dot.lua");
-    const HYPRLAND_CONF: &str = include_str!("../../../../scripts/linux/hyprland/gentle-dot.conf");
+    const HYPRLAND_LUA: &str = include_str!("../../../../scripts/linux/hyprland/wise-dots.lua");
+    const HYPRLAND_CONF: &str = include_str!("../../../../scripts/linux/hyprland/wise-dots.conf");
 }

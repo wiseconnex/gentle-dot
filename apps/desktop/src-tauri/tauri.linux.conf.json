@@ -2,9 +2,9 @@
 	"$schema": "https://schema.tauri.app/config/2",
 	"bundle": {
 		"targets": ["deb"],
-		"publisher": "Gentleman Programming",
-		"shortDescription": "Always-on desktop assistant backed by Gentle Shell",
-		"longDescription": "A floating rose, a panel, and a tray icon for an assistant that runs Gentle Shell with Engram memory. The package carries its own Node.js runtime, engine, and Engram.",
+		"publisher": "wiseconnex",
+		"shortDescription": "Always-on desktop assistant backed by the wise flow engine",
+		"longDescription": "A floating gold mark, a panel, and a tray icon for an assistant that runs the wise flow engine with private memory. The package carries its own Node.js runtime, engine, and memory.",
 		"linux": {
 			"deb": {
 				"section": "utils"

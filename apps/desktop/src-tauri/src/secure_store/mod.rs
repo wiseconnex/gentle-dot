@@ -34,7 +34,10 @@ pub use linux::SecretServiceStore;
 pub use macos::Keychain;
 
 /// The keychain service (macOS) or `service` attribute (Linux) of every connector secret.
-pub const SERVICE: &str = "dev.gentleman.gentle-dot.connectors";
+/// Renamed from the pre-rebrand `dev.gentleman.gentle-dot.connectors` in the fork's first
+/// release: intentionally breaking with no migration (no released installs exist); previously
+/// stored connector credentials stay under the old service and must be re-entered.
+pub const SERVICE: &str = "com.wiseconnex.wisedots.connectors";
 /// The longest secret id, in bytes.
 pub const MAX_ID_LEN: usize = 200;
 

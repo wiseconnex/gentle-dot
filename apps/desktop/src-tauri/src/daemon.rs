@@ -46,10 +46,10 @@ const PORT_RELEASE: Duration = Duration::from_secs(5);
 /// Why the app neither starts nor uses the assistant: one it did not launch holds the port.
 pub fn foreign_daemon_message(port: u16) -> String {
     format!(
-        "Another Gentle Dot assistant is already running on port {port}, and this app did not start it \
-(for example `pnpm dev`, or one left running by an older version of the app). Gentle Dot only uses an \
+        "Another wise dots assistant is already running on port {port}, and this app did not start it \
+(for example `pnpm dev`, or one left running by an older version of the app). wise dots only uses an \
 assistant it started itself, so connectors stay safe. Stop the other one (press Ctrl+C where `pnpm dev` \
-runs, or quit the process listening on port {port}), then choose \"Restart assistant\" in the Gentle Dot menu."
+runs, or quit the process listening on port {port}), then choose \"Restart assistant\" in the wise dots menu."
     )
 }
 
@@ -598,7 +598,7 @@ impl Daemon {
             // without a witness continue to the existing recovered-launch route.
             match windows::retire_if_owner_exited(&self.data_dir) {
                 Ok(true) => {
-                    eprintln!("gentle-dot: previous Windows launch retired after its owning app exited");
+                    eprintln!("wise-dots: previous Windows launch retired after its owning app exited");
                     return Ok(());
                 }
                 Ok(false) => {}
@@ -682,7 +682,7 @@ impl Daemon {
             }
             StartPlan::ReplaceOrphan => {
                 if let Some(orphan) = orphan {
-                    eprintln!("gentle-dot: stopping the assistant an earlier Gentle Dot left running (pid {})", orphan.pid);
+                    eprintln!("wise-dots: stopping the assistant an earlier wise dots left running (pid {})", orphan.pid);
                     stop_orphan(orphan, ORPHAN_GRACE);
                     forget_launch(&self.data_dir, orphan.pid);
                 }
@@ -793,7 +793,7 @@ impl Daemon {
         // A relaunched app can then tell this daemon from one it did not launch (S35.2).
         #[cfg(unix)]
         if let Err(error) = record_launch(&self.data_dir, child.id()) {
-            eprintln!("gentle-dot: cannot record the assistant's pid: {error}");
+            eprintln!("wise-dots: cannot record the assistant's pid: {error}");
         }
         #[cfg(windows)]
         {
@@ -832,7 +832,7 @@ impl Daemon {
                     handler.opened(&channel);
                     *self.channel.lock().unwrap() = Some(channel);
                 }
-                Err(error) => eprintln!("gentle-dot: cannot read the assistant's channel: {error}"),
+                Err(error) => eprintln!("wise-dots: cannot read the assistant's channel: {error}"),
             }
         }
         Ok(())
@@ -1556,8 +1556,8 @@ mod tests {
 
     #[test]
     fn runtime_dir_is_the_runtime_resource_unless_overridden() {
-        let resources = Some(PathBuf::from("/Applications/Gentle Dot.app/Contents/Resources"));
-        let bundled = Some(PathBuf::from("/Applications/Gentle Dot.app/Contents/Resources/runtime"));
+        let resources = Some(PathBuf::from("/Applications/wise dots.app/Contents/Resources"));
+        let bundled = Some(PathBuf::from("/Applications/wise dots.app/Contents/Resources/runtime"));
         assert_eq!(runtime_dir(env_of(&[]), resources.clone()), bundled);
         assert_eq!(runtime_dir(env_of(&[("GENTLE_DOT_RUNTIME_DIR", "")]), resources.clone()), bundled);
         assert_eq!(
@@ -1573,7 +1573,7 @@ mod tests {
 
     fn scratch_dir(name: &str) -> PathBuf {
         let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
-        std::env::temp_dir().join(format!("gentle-dot-{name}-{}-{nanos}", std::process::id()))
+        std::env::temp_dir().join(format!("wise-dots-{name}-{}-{nanos}", std::process::id()))
     }
 
     fn mode_of(path: &Path) -> u32 {

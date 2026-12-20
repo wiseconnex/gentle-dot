@@ -212,7 +212,7 @@ impl Recognizer for Parakeet {
         let (cache, warm, idle) = (self.cache.clone(), dir.clone(), self.idle);
         let _ = std::thread::Builder::new().name("voice-model-load".into()).spawn(move || {
             if let Err(error) = cache.get(&warm, idle) {
-                eprintln!("gentle-dot: {error}");
+                eprintln!("wise-dots: {error}");
             }
         });
         let cancelled = Arc::new(AtomicBool::new(false));
@@ -319,7 +319,7 @@ impl Recognition for ParakeetRecognition {
                 Ok(Some(text)) => sink.finished(text.trim()),
                 Ok(None) => {}
                 Err(error) => {
-                    eprintln!("gentle-dot: {error}");
+                    eprintln!("wise-dots: {error}");
                     sink.failed(&error);
                 }
             }

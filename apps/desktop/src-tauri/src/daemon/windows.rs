@@ -421,7 +421,7 @@ mod native {
             }
             self.finish_record()?;
             drop(self.thread.take());
-            eprintln!("gentle-dot: owned Windows shutdown confirmed ({})",
+            eprintln!("wise-dots: owned Windows shutdown confirmed ({})",
                 if graceful { "orderly" } else { "exact-Job fallback" });
             Ok(())
         }
@@ -475,7 +475,7 @@ mod native {
             // An unassigned failed child may remain suspended on persistent OS failure;
             // neither error nor closing a process handle is claimed to prove termination.
             if let Err(error) = self.complete(Duration::ZERO) {
-                eprintln!("gentle-dot: owned Windows daemon cleanup was not confirmed: {error}");
+                eprintln!("wise-dots: owned Windows daemon cleanup was not confirmed: {error}");
             }
         }
     }
