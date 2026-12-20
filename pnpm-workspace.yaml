@@ -1,4 +1,3 @@
-
 # Pi pins minimatch 11.0.9, which a second advisory covers (fixed in 11.0.10).
 # Drop this once Pi pins 11.0.10 or newer.
 overrides:
@@ -15,3 +14,5 @@ allowBuilds:
   # Not needed: optional extras of the Pi SDK.
   '@google/genai': false
   protobufjs: false
+patchedDependencies:
+  '@heyhuynhgiabuu/pi-pretty@0.6.27': patches/@heyhuynhgiabuu__pi-pretty@0.6.27.patch

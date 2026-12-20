@@ -7,6 +7,9 @@ settings:
 overrides:
   minimatch: 11.0.10
 
+patchedDependencies:
+  '@heyhuynhgiabuu/pi-pretty@0.6.27': ecdba23c825ff20614b9ba11058d2b25be7afa346833ae8bc0352ec0043a418e
+
 importers:
 
   .:
@@ -71,15 +74,15 @@ importers:
 
   packages/ui:
     dependencies:
-      '@wise-dots/protocol':
-        specifier: workspace:*
-        version: link:../protocol
       '@tauri-apps/api':
         specifier: ^2.12.1
         version: 2.12.1
       '@tauri-apps/plugin-opener':
         specifier: ^2.7.0
         version: 2.7.0
+      '@wise-dots/protocol':
+        specifier: workspace:*
+        version: link:../protocol
       react:
         specifier: ^19.3.0
         version: 19.3.0
@@ -2825,7 +2828,7 @@ snapshots:
       - supports-color
       - utf-8-validate
 
-  '@heyhuynhgiabuu/pi-pretty@0.6.27(@earendil-works/pi-ai@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(undici@8.12.4)(ws@8.23.1))(@earendil-works/pi-coding-agent@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(ws@8.23.1))(@earendil-works/pi-tui@1.8.0)':
+  '@heyhuynhgiabuu/pi-pretty@0.6.27(patch_hash=ecdba23c825ff20614b9ba11058d2b25be7afa346833ae8bc0352ec0043a418e)(@earendil-works/pi-ai@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(undici@8.12.4)(ws@8.23.1))(@earendil-works/pi-coding-agent@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(ws@8.23.1))(@earendil-works/pi-tui@1.8.0)':
     dependencies:
       '@earendil-works/pi-ai': 1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(undici@8.12.4)(ws@8.23.1)
       '@earendil-works/pi-coding-agent': 1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(ws@8.23.1)
@@ -3495,7 +3498,7 @@ snapshots:
 
   gentle-pi@5.2.1(@earendil-works/pi-ai@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(undici@8.12.4)(ws@8.23.1))(@earendil-works/pi-coding-agent@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(ws@8.23.1))(@earendil-works/pi-tui@1.8.0)(typebox@1.3.27):
     dependencies:
-      '@heyhuynhgiabuu/pi-pretty': 0.6.27(@earendil-works/pi-ai@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(undici@8.12.4)(ws@8.23.1))(@earendil-works/pi-coding-agent@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(ws@8.23.1))(@earendil-works/pi-tui@1.8.0)
+      '@heyhuynhgiabuu/pi-pretty': 0.6.27(patch_hash=ecdba23c825ff20614b9ba11058d2b25be7afa346833ae8bc0352ec0043a418e)(@earendil-works/pi-ai@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(undici@8.12.4)(ws@8.23.1))(@earendil-works/pi-coding-agent@1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(ws@8.23.1))(@earendil-works/pi-tui@1.8.0)
       typebox: 1.3.27
     optionalDependencies:
       '@earendil-works/pi-ai': 1.8.0(@smithy/signature-v4@5.7.4)(google-auth-library@10.9.1)(undici@8.12.4)(ws@8.23.1)
