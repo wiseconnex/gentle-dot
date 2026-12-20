@@ -1,83 +1,61 @@
 #!/usr/bin/env node
-// Renders the README banner and the small rose divider from the Dot's own neon rose: the traced
-// strokes and sparkles in packages/ui/src/rose/strokes.ts, with the glow of packages/ui/src/styles.css.
-// Usage: node docs/brand/tools/build-banner.mjs   (needs Playwright's Chromium: pnpm exec playwright install chromium)
-import { mkdirSync, readFileSync } from "node:fs";
+// Renders the README banner and the small divider mark from the wise dots brand:
+// the gold 4-petal isotipo (docs/brand/isotipo.svg) on a warm dark ground, with the
+// wordmark in the UI gradient (#e2c187 -> #8f6f3f, readable on the dark ground) and the tagline.
+//   docs/assets/brand/wise-dots-banner.svg   the README banner
+//   docs/assets/brand/mark.svg               the small divider mark
+// Usage: node docs/brand/tools/build-banner.mjs   (plain SVG, no browser needed)
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "@playwright/test";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
-const source = readFileSync(join(root, "packages/ui/src/rose/strokes.ts"), "utf8");
-const viewBox = source.match(/ROSE_VIEWBOX = "([^"]+)"/)?.[1];
-const strokes = [...source.matchAll(/d: "([^"]+)"/g)].map((m) => m[1]);
-const sparkles = [...source.matchAll(/\[(\d+(?:\.\d+)?), (\d+(?:\.\d+)?), (\d+(?:\.\d+)?)\]/g)].map((m) => m.slice(1, 4));
-if (!viewBox || strokes.length === 0) throw new Error("could not read the rose from strokes.ts");
-
 const out = join(root, "docs/assets/brand");
 mkdirSync(out, { recursive: true });
 
-/** The rose as the Dot draws it: a glowing outline under a light core, and sparkles. */
-function rose(width) {
-	const paths = strokes.map((d) => `<path d="${d}"/>`).join("");
-	const dots = sparkles.map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}"/>`).join("");
-	return `<div class="rose" style="width:${width}px">
-		<svg class="base" viewBox="${viewBox}">${paths}</svg>
-		<svg class="core" viewBox="${viewBox}">${paths}</svg>
-		<svg class="sparkles" viewBox="${viewBox}">${dots}</svg>
-	</div>`;
+const source = readFileSync(join(root, "docs/brand/isotipo.svg"), "utf8");
+const petal = source.match(/<path d="([^"]+)"/)?.[1];
+if (!petal) throw new Error("could not read the petal path from docs/brand/isotipo.svg");
+
+const PETAL_TURNS = [
+	"",
+	"matrix(0,1,-1,0,220.058812,0.065445)",
+	"matrix(-1,0,0,-1,218.553928,219.924296)",
+	"matrix(0,-1,1,0,-1.504884,218.373399)",
+];
+const SCALE = "5.891595";
+
+const GRADIENT =
+	'<defs><radialGradient id="mark-gold" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(44.991213,-42.591681,42.591681,44.991213,129.374731,87.068737)"><stop offset="0" stop-color="#e2c187"/><stop offset="1" stop-color="#b89c6b"/></radialGradient><linearGradient id="wordmark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2c187"/><stop offset="1" stop-color="#8f6f3f"/></linearGradient></defs>';
+
+/** The mark at `size` px, top-left at (x, y). */
+function mark(x, y, size) {
+	const petals = PETAL_TURNS.map(
+		(t) => `<path d="${petal}" fill="url(#mark-gold)"${t ? ` transform="${t}"` : ""}/>`,
+	).join("");
+	const dot = `<circle cx="578" cy="657" r="76" fill="#dcbb83" transform="matrix(0.211801,0,0,0.211801,-13.143863,-29.933663)"/>`;
+	return `<g transform="translate(${x} ${y}) scale(${size / 1300})"><g transform="matrix(${SCALE},0,0,${SCALE},6.184395,6.523408)">${petals}${dot}</g></g>`;
 }
 
-const css = `
-	:root { --neon: #ff2d7a; --neon-soft: rgba(255, 45, 122, 0.45); --core: #ffd6e8; --accent: #f095c8; }
-	* { margin: 0; box-sizing: border-box; }
-	.rose { position: relative; aspect-ratio: 860 / 1130; }
-	.rose svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-	.rose path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-	.base { filter: drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 18px var(--neon-soft)) drop-shadow(0 0 42px var(--neon-soft)); }
-	.base path { stroke: var(--neon); stroke-width: 9; }
-	.core { filter: drop-shadow(0 0 2px #fff); }
-	.core path { stroke: var(--core); stroke-width: 3.2; opacity: 0.9; }
-	.sparkles { filter: drop-shadow(0 0 6px var(--neon)); }
-	.sparkles circle { fill: var(--core); }
+// ---------- Divider mark ----------
+writeFileSync(join(out, "mark.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1300">${GRADIENT}${mark(0, 0, 1300)}</svg>\n`);
+
+// ---------- Banner ----------
+const width = 1600;
+const height = 400;
+const disc = 300;
+const discX = 120;
+const discY = (height - disc) / 2;
+const banner = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+${GRADIENT}
+<radialGradient id="disc" cx="50%" cy="40%" r="62%"><stop offset="0" stop-color="#241b0e"/><stop offset="0.75" stop-color="#0b0a07"/></radialGradient>
+<rect width="${width}" height="${height}" fill="#14110c"/>
+<rect x="0" y="${height - 4}" width="${width}" height="4" fill="url(#wordmark)" opacity="0.6"/>
+<circle cx="${discX + disc / 2}" cy="${discY + disc / 2}" r="${disc / 2}" fill="url(#disc)" stroke="rgba(226,193,135,0.25)" stroke-width="3"/>
+${mark(discX + 30, discY + 30, disc - 60)}
+<text x="${discX + disc + 90}" y="196" font-family="Inter, 'SF Pro Text', system-ui, sans-serif" font-size="104" font-weight="800" letter-spacing="-2" fill="url(#wordmark)">wise dots</text>
+<text x="${discX + disc + 94}" y="252" font-family="Inter, 'SF Pro Text', system-ui, sans-serif" font-size="26" font-weight="500" fill="#a89a80">Your assistant, always one key away</text>
+</svg>
 `;
-
-const banner = `<!doctype html><html><head><style>${css}
-	body { width: 1672px; height: 941px; overflow: hidden; background:
-		radial-gradient(circle at 30% 50%, rgba(255, 45, 122, 0.16), transparent 42%),
-		radial-gradient(circle at 75% 40%, rgba(240, 149, 200, 0.07), transparent 50%), #1a1218;
-		display: flex; align-items: center; gap: 72px; padding: 0 140px;
-		font-family: "IosevkaTerm NF", "Iosevka Term", "JetBrains Mono", ui-monospace, monospace; color: #f6e9f0; }
-	.disc { flex: none; width: 600px; height: 600px; border-radius: 50%; display: grid; place-items: center;
-		background: radial-gradient(circle at 50% 40%, #2a0f1d, #050506 72%);
-		box-shadow: inset 0 0 0 3px rgba(255, 45, 122, 0.35), 0 0 80px rgba(255, 45, 122, 0.25), 0 30px 80px rgba(0, 0, 0, 0.6); }
-	h1 { font-size: 132px; line-height: 1; font-weight: 800; letter-spacing: -2px;
-		color: #ffe3ef; text-shadow: 0 0 6px var(--neon), 0 0 28px var(--neon-soft); }
-	h1 span { color: var(--accent); }
-	p { margin-top: 34px; font-size: 36px; line-height: 1.4; color: #e9c6d7; }
-</style></head><body>
-	<div class="disc">${rose(400)}</div>
-	<div>
-		<h1>Gentle <span>Dot</span></h1>
-		<p>Your assistant, always one key away.<br/>Memory, voice, files, and your Mac.</p>
-	</div>
-</body></html>`;
-
-const divider = `<!doctype html><html><head><style>${css}
-	html, body { background: transparent; }
-	body { width: 200px; height: 261px; display: grid; place-items: center; }
-</style></head><body>${rose(150)}</body></html>`;
-
-const browser = await chromium.launch();
-try {
-	const page = await browser.newPage({ deviceScaleFactor: 1 });
-	await page.setViewportSize({ width: 1672, height: 941 });
-	await page.setContent(banner, { waitUntil: "load" });
-	await page.screenshot({ path: join(out, "gentle-dot-banner.png") });
-	await page.setViewportSize({ width: 200, height: 261 });
-	await page.setContent(divider, { waitUntil: "load" });
-	await page.screenshot({ path: join(out, "rose.png"), omitBackground: true });
-} finally {
-	await browser.close();
-}
-console.log(`wrote ${join(out, "gentle-dot-banner.png")} and rose.png (${strokes.length} strokes, ${sparkles.length} sparkles)`);
+writeFileSync(join(out, "wise-dots-banner.svg"), banner);
+console.log(`wrote ${join(out, "wise-dots-banner.svg")} and ${join(out, "mark.svg")}`);
